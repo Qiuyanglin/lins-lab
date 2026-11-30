@@ -29,6 +29,9 @@ sections:
   - id: masters
     title: "硕士生"
     groups: [硕士生]
+  - id: incoming
+    title: "拟入学研究生"
+    groups: [拟入学博士生, 拟入学硕士生]
   - id: assistants
     title: "科研助理"
     groups: [科研助理]

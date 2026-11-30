@@ -1,13 +1,13 @@
 ---
 title: "Haocun Wang"
-role: "Master Student (2023)"
-member_summary: "Research spans power management, analog and mixed-signal circuits, and analog front ends, with current work on tunable laser driver ICs at Eindhoven University of Technology."
+role: "Master’s degree, Shanghai Jiao Tong University (2023) · PhD studies at TU/e"
+member_summary: "Qiuyang Lin supervised his internship at imec Belgium and later recommended him for doctoral study at TU/e."
 
 user_groups:
   - Alumni
 
 organizations:
-  - name: "IMEC/KU Leuven"
+  - name: "Eindhoven University of Technology"
 
 interests:
   - Biomedical ICs

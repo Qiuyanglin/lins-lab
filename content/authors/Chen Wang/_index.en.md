@@ -1,7 +1,7 @@
 ---
 title: "Chen Wang"
-role: "Master Student (2024)"
-member_summary: "Research interests include flexible thin-film transistor circuits, neural interfaces, analog front ends, and analog-to-digital converters."
+role: "MSc, ETH Zurich (2024) · PhD studies at KU Leuven"
+member_summary: "In 2023 he joined imec for an internship and master’s thesis under Qiuyang Lin’s supervision."
 
 user_groups:
   - Alumni

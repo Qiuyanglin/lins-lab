@@ -1,11 +1,11 @@
 ---
 title: "Yiru Wang"
-role: "Master's Student (2026–)"
+role: "Undergraduate thesis student (master's planned for 2027)"
 directory_priority: 1
 member_summary: "Currently a Fudan undergraduate completing his thesis in the group, with plans to begin master's study in 2027. His interests include biomedical sensing interfaces and low-noise analog front ends."
 
 user_groups:
-  - Master
+  - Incoming master's student
 
 organizations:
   - name: "Fudan University"

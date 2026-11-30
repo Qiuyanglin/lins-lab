@@ -1,13 +1,13 @@
 ---
 title: "Xiaoning Huang"
-role: "MSc Student (2024)"
-member_summary: "Research focuses on low-noise analog circuits and nanopore readout interfaces, including noise cancellation and bandwidth extension for transimpedance amplifiers."
+role: "MSc, KU Leuven (2024) · Joined OmniVision in 2025"
+member_summary: "At imec, Qiuyang Lin supervised her master’s thesis on low-noise nanopore readout circuits."
 
 user_groups:
   - Alumni
 
 organizations:
-  - name: "IMEC/KU Leuven"
+  - name: "OmniVision"
 
 social:
   - icon: envelope

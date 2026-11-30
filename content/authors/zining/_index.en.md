@@ -1,13 +1,13 @@
 ---
 title: "Zining Liu"
-role: "Master's Student (2027–)"
+role: "Incoming master's student (2027)"
 member_summary: "Will join the group as a master's student in 2027, with interests in analog front ends, current-readout circuits, and emerging ferroelectric memory device modeling."
 
 user_groups:
-  - Master
+  - Incoming master's student
 
 organizations:
-  - name: "Fudan University"
+  - name: "Xiamen University"
 
 interests:
   - Analog Integrated Circuit Design

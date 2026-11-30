@@ -1,13 +1,13 @@
 ---
 title: "Aurojyoti Das"
-role: "PhD (2026)"
-member_summary: "Research focuses on biomedical integrated circuits, low-noise readout circuits, and high-speed transimpedance amplifiers for nanopore single-molecule sensing."
+role: "PhD, KU Leuven (2026) · Analog Design Engineer at ICsense"
+member_summary: "At imec, Qiuyang Lin mentored his doctoral research on nanopore readout circuits."
 
 user_groups:
   - Alumni
 
 organizations:
-  - name: "IMEC/KU Leuven"
+  - name: "ICsense"
 
 interests:
   - Biomedical Integrated Circuits
