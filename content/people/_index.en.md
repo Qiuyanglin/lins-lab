@@ -37,9 +37,6 @@ sections:
   - id: masters
     title: "Master's students"
     groups: [Master]
-  - id: incoming
-    title: "Incoming graduate students"
-    groups: ["Incoming PhD student", "Incoming master's student"]
   - id: assistants
     title: "Research assistants"
     groups: [RA]
