@@ -1,15 +1,15 @@
 ---
 title: "Jiajie Lao"
-role: "Incoming PhD student (2027)"
+role: "Ph.D. Student (2027–)"
 member_summary: "Will join the group as a Ph.D. student in 2027, with interests in analog and mixed-signal circuits, biomedical ICs, and ADC design."
 
 user_groups:
 
-- Incoming PhD student
+- PhD
 
 organizations:
 
-- name: "Nanjing University"
+- name: "Fudan University"
 
 interests:
 

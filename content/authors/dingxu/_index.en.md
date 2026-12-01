@@ -1,15 +1,15 @@
 ---
 title: "Ding Xu"
-role: "Incoming PhD student (2027)"
+role: "Ph.D. Student (2027–)"
 member_summary: "Will join the group as a Ph.D. student in 2027, with interests in analog and mixed-signal circuits, power management, and analog-to-digital converters."
 
 user_groups:
 
-- Incoming PhD student
+- PhD
 
 organizations:
 
-- name: "South China University of Technology"
+- name: "Fudan University"
 
 interests:
 

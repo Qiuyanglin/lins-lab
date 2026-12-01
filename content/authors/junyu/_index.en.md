@@ -1,13 +1,13 @@
 ---
 title: "Junyu Tang"
-role: "Incoming master's student (2027)"
+role: "Master's Student (2027–)"
 member_summary: "Will join the group as a master's student in 2027, with interests in analog front ends, data converters, and low-power operational amplifiers."
 
 user_groups:
-  - Incoming master's student
+  - Master
 
 organizations:
-  - name: "Northwestern Polytechnical University"
+  - name: "Fudan University"
 
 interests:
   - Analog and Mixed-Signal Integrated Circuits
