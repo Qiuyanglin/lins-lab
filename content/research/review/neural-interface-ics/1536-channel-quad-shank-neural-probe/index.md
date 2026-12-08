@@ -1,5 +1,13 @@
 ---
 type: lab-reading-note
+preview_figure: figures/probe-asics.webp
+reviewed_work:
+  title: "A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neural Probe in 55nm CMOS for Full-Band Raw-Signal Recording"
+  authors: "Xiaolin Yang"
+  et_al: true
+  publication: "IEEE Symposium on VLSI Technology and Circuits"
+  year: 2024
+  url: "https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430"
 short_title: "高密度单片神经探针"
 reviewer: "王奕如"
 title: "论文评述：A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neural Probe in 55nm CMOS for Full-Band Raw-Signal Recording"
@@ -19,10 +27,6 @@ tags:
   - CMOS
 ---
 
-## 阅读文献
-
-Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neural Probe in 55nm CMOS for Full-Band Raw-Signal Recording*，2024 IEEE Symposium on VLSI Technology and Circuits。[原文 DOI](https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430)
-
 ## 为什么选择这篇文章
 
 选择这篇论文，主要是因为它关注的是神经记录系统芯片在实际中的高密度、多电极的应用问题，不仅仅是把单个 AFE 通道做到极小面积或极低功耗。本文在 5120 个电极上实现了 1536 个同时记录通道，因此必须同时考虑电极间距、面积、可扩展性等等实际工程中的约束。
@@ -31,7 +35,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 其次，在近年来 DDFE 越来越受到关注的情况下，本文仍然采用传统的 IA–buffer–MUX–SAR ADC 架构，却依然实现了极高的通道密度，这使我希望进一步理解传统架构在大规模 neural recording 中仍然具有竞争力的原因。
 
-![四根探针柄上像素位点与读出通道的连接方式](figures/pixel-channel-map.webp)
+![四根探针柄上像素位点与读出通道的连接方式](figures/pixel-channel-map.webp "[Shiwei Wang 等，2019，图 3](https://doi.org/10.1109/TBCAS.2019.2942450)")
 
 ## 研究背景
 
@@ -41,7 +45,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 因此，文章所面对的核心问题并不是单纯追求某一个 recording channel 的最低面积或最低功耗，而是如何使 面积、功耗、噪声、数据传输等多个因素同时满足上千通道系统的扩展需求。这也构成了后续各项电路设计和优化的主要出发点。
 
-![直接数字化与放大器加 ADC 两种架构的功耗效率和噪声密度对比](figures/recording-architectures.webp)
+![直接数字化与放大器加 ADC 两种架构的功耗效率和噪声密度对比](figures/recording-architectures.webp "[Shiwei Wang 等，2019，图 1](https://doi.org/10.1109/TBCAS.2019.2942450)")
 
 ## 整体架构
 
@@ -53,7 +57,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 除了神经记录信号链本身之外，系统还集成了所需的外围电路，包括 3 个 capacitor-less LDO、片上 reference generation、数字控制逻辑、PLL、serializer 和 LVDS。数字化后的神经数据最终被汇总为数据流串行输出。
 
-![单片探针的整体架构，包括像素、记录通道、ADC、电源和数字后端](figures/probe-asics.webp)
+![单片探针的整体架构，包括像素、记录通道、ADC、电源和数字后端](figures/probe-asics.webp "[Xiaolin Yang 等，2024，图 1](https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430)")
 
 ## 电路实现
 
@@ -75,11 +79,11 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 文章的信号选取电路由模拟开关、移位寄存器组成。移位寄存器负责记录开关指令，以实现电极输出的不同功能与连接。2024 年文章在 2019 年工作的基础上，将移位寄存器由 1 bit 增加至 3 bit，从原先的只能用于决定是否选择该电极的信号，到 3 种功能，包括：把电极连到读出导线上正常读出；把电极连到 Cal_Sig 的校准线上，用来测试这个电极功能是否正常；把电极直接接地，用来彻底关闭它，防止引入噪声。
 
-![像素开关及其 3 位移位寄存器](figures/pixel-switch.webp)
+![像素开关及其 3 位移位寄存器](figures/pixel-switch.webp "[Xiaolin Yang 等，2024，图 1 局部](https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430)")
 
 ### IA 设计
 
-有关 IA 的具体电路实现在 2024 年的本文中没有详细说明，而是参考了本文团队在 2019 年的论文工作。以下是针对该设计需求的极低面积、功耗的 IA 具体方案：
+有关 IA 的具体电路实现在 2024 年的本文中没有详细说明，而是参考了 [Shiwei Wang 等发表于 2019 年的前代探针论文](https://doi.org/10.1109/TBCAS.2019.2942450)。以下是针对该设计需求的极低面积、功耗的 IA 具体方案：
 
 #### 电极直流偏移
 
@@ -91,7 +95,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 #### 输入阻抗
 
-放大器采用电容正反馈环路提高输入阻抗，参考 Fan 2011 的文章。
+放大器采用电容正反馈环路提高输入阻抗，参考 [Qinwen Fan 等发表于 2011 年的电容耦合斩波仪表放大器论文](https://doi.org/10.1109/JSSC.2011.2143610)。
 
 #### 斩波位置
 
@@ -99,7 +103,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 本文放大器将斩波位置没有放在 OTA 输入输出间的信号路径中，而是放在有源负载周围，因为有源负载是主要产生 1/f 噪声的来源。这样斩波不会影响放大器带宽增益，因此可以提升斩波频率。而高斩波频率使得 ripple 被推向更高的频率，不需要使用 RRL，抗混叠滤波器即可将其滤除。
 
-![两种斩波位置及中频增益随斩波频率的变化](figures/chopping-topologies.webp)
+![两种斩波位置及中频增益随斩波频率的变化](figures/chopping-topologies.webp "[Shiwei Wang 等，2019，图 5](https://doi.org/10.1109/TBCAS.2019.2942450)")
 
 #### 共模反馈
 
@@ -107,7 +111,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 为了解决加载效应，额外使用了一个简单的 M11-M12 的连续时间以作为辅助共模反馈。
 
-![仪表放大器原理图、共模反馈及晶体管尺寸表](figures/instrumentation-amplifier.webp)
+![仪表放大器原理图、共模反馈及晶体管尺寸表](figures/instrumentation-amplifier.webp "[Shiwei Wang 等，2019，图 4](https://doi.org/10.1109/TBCAS.2019.2942450)")
 
 #### MOS 管尺寸简要分析
 
@@ -125,7 +129,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 设计点在于其动态偏置技术，缓冲器仅在轮到自己被读取时（16 个周期中的 2 个）唤醒并注入偏置电流，其余时间切断电源并将内部晶体管栅极强行拉地以阻断漏电流。该机制降低了缓冲器 65%的功耗。
 
-![受时钟控制的动态偏置缓冲器](figures/dynamic-bias-buffer.webp)
+![受时钟控制的动态偏置缓冲器](figures/dynamic-bias-buffer.webp "[Xiaolin Yang 等，2024，图 2(b)](https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430)")
 
 ### 12-bit SAR ADC 设计
 
@@ -141,7 +145,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 由于该结构需要数十根控制线，控制逻辑复杂，综合考量后仅在对误差最敏感的高 5 位使用。
 
-![SAR ADC 的电容阵列、冗余位和半切回电容切换示意](figures/sar-converter.webp)
+![SAR ADC 的电容阵列、冗余位和半切回电容切换示意](figures/sar-converter.webp "[Xiaolin Yang 等，2024，图 2(c)](https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430)")
 
 #### 引入冗余位容忍建立误差
 
@@ -157,7 +161,7 @@ Xiaolin Yang 等，*A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neura
 
 这一设计适应了本文的大规模多通道架构。SAR ADC 共享有限数量的参考缓冲器，在低功耗的前提下，兼顾了速度和精度；同时避免了占用面积过大的大电容。
 
-![ADC 参考缓冲器中的全局误差反馈和局部快速反馈环路](figures/reference-buffer.webp)
+![ADC 参考缓冲器中的全局误差反馈和局部快速反馈环路](figures/reference-buffer.webp "[Xiaolin Yang 等，2024，图 2(d)](https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430)")
 
 ## 结论
 

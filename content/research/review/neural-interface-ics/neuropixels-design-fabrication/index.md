@@ -1,5 +1,13 @@
 ---
 type: lab-reading-note
+preview_figure: figures/figure-03.png
+reviewed_work:
+  title: "Design and fabrication of CMOS-based neural probes for large-scale electrophysiology"
+  authors: "C. Mora López, A. Andrei, S. Wang, R. Van Hoof, S. Severi, N. Van Helleputte"
+  publication: "IEEE International Electron Devices Meeting (IEDM)"
+  year: 2019
+  locator: "18.4.1–18.4.4"
+  url: "https://doi.org/10.1109/IEDM19573.2019.8993529"
 short_title: "Neuropixels 探针的电路设计与制造"
 title: "论文评述：Design and fabrication of CMOS-based neural probes for large-scale electrophysiology"
 reviewer: "劳嘉杰"
@@ -8,10 +16,6 @@ date: 2026-12-08
 summary: "对照两代 Neuropixels 的读出架构，并沿着制造流程理解探针柄的宽度、应力和电极阻抗如何限制电路设计。"
 tags: [Neural Interface Review, Neural Probe, Neuropixels, CMOS]
 ---
-
-## 阅读文献
-
-C. Mora Lopez、A. Andrei、S. Wang、R. Van Hoof、S. Severi、N. Van Helleputte，*Design and fabrication of CMOS-based neural probes for large-scale electrophysiology*，IEEE International Electron Devices Meeting（IEDM），2019，论文 18.4。[原文 DOI](https://doi.org/10.1109/IEDM19573.2019.8993529)
 
 ## 一、基本内容
 
@@ -51,7 +55,7 @@ Neuropixels 有源探针将放大、滤波、多路复用和数字化所需的�
 
 缺点：基座面积约 48mm²，适合大鼠等较大动物，用于小鼠时实验受限。
 
-![Neuropixels 1.0 的电极开关与双频带信号读出通路](figures/figure-01.jpg)
+![Neuropixels 1.0 的电极开关与双频带信号读出通路](figures/figure-01.png "[Mora López 等，2019，图 1](https://doi.org/10.1109/IEDM19573.2019.8993529)")
 
 ### 2、Neuropixels 2.0
 
@@ -65,11 +69,11 @@ Neuropixels 有源探针将放大、滤波、多路复用和数字化所需的�
 
 - 实现了神经探针中迄今报道的最佳横截面积系数（CSAC）；
 
-![Neuropixels 2.0 的像素、全带宽放大器与数字化通路](figures/figure-02.jpg)
+![Neuropixels 2.0 的像素、全带宽放大器与数字化通路](figures/figure-02.png "[Mora López 等，2019，图 2](https://doi.org/10.1109/IEDM19573.2019.8993529)")
 
 ### 3、实物照片
 
-![两代实物探针的针柄、基座和尺寸对照](figures/figure-03.jpg)
+![两代实物探针的针柄、基座和尺寸对照](figures/figure-03.png "[Mora López 等，2019，图 4](https://doi.org/10.1109/IEDM19573.2019.8993529)")
 
 ## 四、未来缩放挑战
 
@@ -117,7 +121,7 @@ v）经证明超过 6 个月体内使用的生物相容性和稳定性。
 
 ### 2、特殊工艺和加工步骤
 
-![探针柄材料截面与制造后的探针实物](figures/figure-04.jpg)
+![探针柄材料截面与制造后的探针实物](figures/figure-04.png "[Mora López 等，2019，图 5](https://doi.org/10.1109/IEDM19573.2019.8993529)")
 
 - 正面：后端线（BEOL）应力工程，back-end-of-line (BEOL) stress engineering
 
@@ -127,7 +131,7 @@ v）经证明超过 6 个月体内使用的生物相容性和稳定性。
 
 a）应力补偿；b）电极沉积；c）–d）正面和背面深硅刻蚀；e）激光切割。
 
-![探针制造流程中的应力补偿、电极沉积、硅刻蚀和激光切割](figures/figure-05.jpg)
+![探针制造流程中的应力补偿、电极沉积、硅刻蚀和激光切割](figures/figure-05.png "[Mora López 等，2019，图 6](https://doi.org/10.1109/IEDM19573.2019.8993529)")
 
 - 使用 0.13μm 6 层金属铝工艺，其 BEOL 叠层针对低应力进行了优化
 
@@ -137,7 +141,7 @@ a）应力补偿；b）电极沉积；c）–d）正面和背面深硅刻蚀；e
 
 SEM 图像：a）TiN 电极；b）正面深硅刻蚀；c）释放后的探针柄；d）背面深硅刻蚀；e）–f）单柄和多柄探针尖端；g）–h）多柄背面深硅刻蚀
 
-![TiN 电极、刻蚀结构及探针尖端的扫描电镜图](figures/figure-06.jpg)
+![TiN 电极、刻蚀结构及探针尖端的扫描电镜图](figures/figure-06.png "[Mora López 等，2019，图 7](https://doi.org/10.1109/IEDM19573.2019.8993529)")
 
 - 探针轮廓在一个光刻步骤中定义，其中完整 BEOL 叠层、17μm 有源硅和 0.5μm 埋氧层通过一系列介质干法刻蚀和 Bosch 型深硅刻蚀迭代进行图案化，以获得非常光滑的刻蚀壁。
 

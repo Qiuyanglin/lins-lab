@@ -1,5 +1,14 @@
 ---
 type: lab-reading-note
+preview_figure: figures/ecog-readout.webp
+reviewed_work:
+  title: "A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End With Submillisecond Stimulation Artifact Recovery"
+  authors: "Aditi Jain"
+  et_al: true
+  publication: "IEEE Journal of Solid-State Circuits"
+  year: 2025
+  locator: "60(3), 894–907"
+  url: "https://doi.org/10.1109/JSSC.2024.3508544"
 short_title: "ECoG 记录与刺激伪影恢复"
 reviewer: "王奕如"
 title: "论文评述：A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End With Submillisecond Stimulation Artifact Recovery"
@@ -19,10 +28,6 @@ tags:
   - Stimulation Artifact Recovery
 ---
 
-## 阅读文献
-
-Aditi Jain 等，*A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End With Submillisecond Stimulation Artifact Recovery*，IEEE Journal of Solid-State Circuits，60 卷 3 期，894–907 页，2025。[原文 DOI](https://doi.org/10.1109/JSSC.2024.3508544)
-
 ## 为什么选择这篇文章
 
 1. 本文是 DDFE 结构，并且针对伪影的方式属于 fast recovery，而不是 high DR/CMI tolerant + cancellation。
@@ -41,7 +46,7 @@ Aditi Jain 等，*A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End Wi
 
 ## 整体架构
 
-![像素记录前端的信号链、伪虚地前馈路径及四档工作模式](figures/ecog-readout.webp)
+![像素记录前端的信号链、伪虚地前馈路径及四档工作模式](figures/ecog-readout.webp "[Jain 等，2025，图 3，系统框图](https://doi.org/10.1109/JSSC.2024.3508544)")
 
 ### ADC
 
@@ -55,7 +60,7 @@ Aditi Jain 等，*A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End Wi
 
 针对 CCO 的相位量化器，传统量化器在量化过程中对 2ⁿ 取模，在遇到过大伪影信号时会引发回绕。因此本文为量化器增加了两个额外的 bit。第一位扩展调制器的无过载范围，第二位防止了在差分运算处出现相位环绕。
 
-![普通量化器的相位回绕与改进量化器的伪影恢复过程](figures/phase-wrap.webp)
+![普通量化器的相位回绕与改进量化器的伪影恢复过程](figures/phase-wrap.webp "[Jain 等，2025，图 4(c)](https://doi.org/10.1109/JSSC.2024.3508544)")
 
 ### 可扩展性
 
@@ -74,12 +79,7 @@ Aditi Jain 等，*A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End Wi
 
 四种模式共用 Gₘ₂ = 0.64 μS、Gₘ₃ = 9.5 μS，积分电容 Cᵢ = 9 pF，DAC 单位电容 = 3.2 fF，输入电容 = 660 fF。
 
-<details>
-<summary>查看笔记中的参数表原图</summary>
-
-![四档记录模式的时钟频率、带宽、跨导、振荡器增益及电容](figures/bandwidth-modes.webp)
-
-</details>
+![四档记录模式的时钟频率、带宽、跨导、振荡器增益及电容](figures/bandwidth-modes.webp "[Jain 等，2025，图 3，工作模式与参数表](https://doi.org/10.1109/JSSC.2024.3508544)")
 
 ## 电路实现
 
@@ -97,7 +97,7 @@ Gₘ 放大器由 1:1:2:4 比例并联的 4 条跨导支路构成。系统通过
 
 没有使用传统的金属电容，积分电容采用高密度的 N 型变容二极管（N-Varactor），节省了 4 倍物理面积。同时，利用差分架构将其配置为反并联结构以抵消偶阶非线性。
 
-![跨导积分器的互补输入级、共源共栅开关、变容二极管与共模反馈](figures/integrator.webp)
+![跨导积分器的互补输入级、共源共栅开关、变容二极管与共模反馈](figures/integrator.webp "[Jain 等，2025，图 7](https://doi.org/10.1109/JSSC.2024.3508544)")
 
 ### CCO
 
@@ -105,7 +105,7 @@ Gₘ 放大器由 1:1:2:4 比例并联的 4 条跨导支路构成。系统通过
 
 通过保持 CCO 偏置电流不变，用开关动态改变环形振荡器中 CCO 的级数实现频率缩放。
 
-![电流控制振荡器及可切换的环形振荡级数](figures/cco.webp)
+![电流控制振荡器及可切换的环形振荡级数](figures/cco.webp "[Jain 等，2025，图 8](https://doi.org/10.1109/JSSC.2024.3508544)")
 
 ### 数字后端
 

@@ -20,12 +20,6 @@ tags:
   - CMOS
 ---
 
-## Paper
-
-**A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neural Probe in 55nm CMOS for Full-Band Raw-Signal Recording**
-
----
-
 ## Overview
 
 This work presents a **1536-channel quad-shank monolithic neural probe** fabricated in 55 nm CMOS, supporting simultaneous recording from up to **1536 out of 5120 electrodes**.

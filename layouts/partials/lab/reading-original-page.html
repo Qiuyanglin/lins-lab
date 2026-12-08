@@ -1,0 +1,7 @@
+{{- $page := . -}}
+{{- with .Params.original_note_language -}}
+  {{- with where $.Translations "Language.Lang" . -}}
+    {{- $page = index . 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $page -}}
