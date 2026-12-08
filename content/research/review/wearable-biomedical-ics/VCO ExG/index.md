@@ -364,4 +364,4 @@ K<sub>int</sub> = G<sub>m</sub> K<sub>CCO</sub> ∝ (G<sub>m</sub> / I<sub>B</su
 
 ![实测 ADC 输出频谱](figures/figure-17-2.webp)
 
-![五颗芯片的 SFDR 和不同频率下的共模抑制比](figures/figure-18-1.webp)
+![五颗芯片的平均 SFDR 为 107.9 dB，带内实测 SNDR 的变化小于 0.7 dB](figures/figure-18-1.webp)
