@@ -11,9 +11,6 @@
   <h1>{{ .Params.short_title | default .Title }}</h1>
   {{ with .Params.description | default .Params.summary }}<p class="lab-lede">{{ . }}</p>{{ end }}
   {{ if eq .Type "lab-reading-note" }}
-    <p class="library-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ with .Params.reviewer }}<span>{{ . }}</span>{{ end }}</p>
-    {{ with .Resources.GetMatch "paper.pdf" }}
-      <a class="lab-link" href="{{ .RelPermalink }}">{{ if $en }}Full review (PDF){{ else }}完整阅读笔记（PDF）{{ end }} <span aria-hidden="true">↗</span></a>
-    {{ end }}
+    <p class="library-meta">{{ with .Params.reviewer }}<span class="library-byline">{{ if $en }}Reading notes by {{ else }}笔记作者 · {{ end }}{{ . }}</span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
   {{ end }}
 </header>

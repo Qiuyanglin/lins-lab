@@ -1,5 +1,6 @@
 ---
 type: lab-reading-note
+original_note_language: zh
 short_title: "High-density monolithic neural probe"
 reviewer: "Yiru Wang"
 title: "Review: A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neural Probe in 55nm CMOS for Full-Band Raw-Signal Recording"
@@ -22,10 +23,6 @@ tags:
 ## Paper
 
 **A Highly-Integrated 1536-Channel Quad-Shank Monolithic Neural Probe in 55nm CMOS for Full-Band Raw-Signal Recording**
-
-**Review by:** Yiru Wang
-
-**Full Review:** [View Review Document (PDF)](/research/review/neural-interface-ics/1536-channel-quad-shank-neural-probe/paper.pdf)
 
 ---
 
@@ -71,5 +68,3 @@ Rather than focusing solely on minimum area or power per channel, the work addre
 This work provides a representative example of **system-level optimization for high-density neural recording**, balancing channel density, noise, power, area, and system scalability.
 
 It also demonstrates that the conventional **IA + MUX + SAR ADC** architecture remains highly competitive for large-scale neural recording when carefully optimized.
-
-For detailed discussions of the pixel architecture, instrumentation amplifier, dynamic-bias buffer, SAR ADC, and reference buffer design, please refer to the **[full review document](/research/review/neural-interface-ics/1536-channel-quad-shank-neural-probe/paper.pdf)**.

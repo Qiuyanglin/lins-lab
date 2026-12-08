@@ -1,0 +1,15 @@
+{{- $alt := .PlainText -}}
+{{- $en := eq .Page.Language.Lang "en" -}}
+{{- with .Page.Resources.Get .Destination -}}
+  <a class="reading-figure" href="{{ .RelPermalink }}" aria-label="{{ if $en }}View full-size image{{ else }}查看原图{{ end }} · {{ $alt }}">
+    {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}
+      {{- $preview := . -}}
+      {{- if gt .Width 1000 }}{{ $preview = .Resize "900x webp q92" }}{{ end -}}
+      <img src="{{ $preview.RelPermalink }}"{{ if gt .Width 1000 }} srcset="{{ $preview.RelPermalink }} {{ $preview.Width }}w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width: 940px) 100vw, 900px"{{ end }} width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+    {{- else -}}
+      <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+    {{- end -}}
+  </a>
+{{- else -}}
+  <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- end -}}

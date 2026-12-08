@@ -13,8 +13,7 @@
               <h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></h3>
               <p class="library-note-summary">{{ .Params.summary }}</p>
               <div class="library-note-links">
-                <a class="lab-link" href="{{ .RelPermalink }}">{{ if $en }}Read note{{ else }}阅读笔记{{ end }} <span aria-hidden="true">→</span></a>
-                {{ with .Resources.GetMatch "paper.pdf" }}<a class="lab-link" href="{{ .RelPermalink }}">PDF <span aria-hidden="true">↗</span></a>{{ end }}
+                <a class="lab-link" href="{{ .RelPermalink }}">{{ if $en }}Read full note{{ else }}阅读全文{{ end }} <span aria-hidden="true">→</span></a>
               </div>
             </article>
           {{ end }}

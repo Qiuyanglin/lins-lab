@@ -28,6 +28,7 @@
 .library-note:first-child { padding-top: 0; border-top: 0; }
 .lab-library .library-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--lab-muted); font-size: 13px; margin: 0 0 10px; }
 .library-header .library-meta { margin-top: 20px; margin-bottom: 16px; }
+.library-byline { color: var(--lab-ink); font-weight: 600; }
 .library-note h3 { font-size: 22px; }
 .library-note h3 a { color: var(--lab-ink); text-underline-offset: 4px; }
 .lab-library .library-note-summary { margin: 12px 0 16px; color: var(--lab-muted); font-size: 15px; }
@@ -44,6 +45,16 @@
 .library-prose th, .library-prose td { padding: 10px 14px; border-bottom: 1px solid var(--lab-rule); }
 .library-prose img { max-width: 100%; height: auto; }
 .library-note-page .library-prose { padding-top: 8px; padding-bottom: 32px; border-top: 1px solid var(--lab-rule); }
+.reading-contents { max-width: 900px; margin-bottom: 20px; }
+.reading-contents summary { cursor: pointer; font-weight: 600; }
+.reading-contents nav { margin-top: 12px; }
+.reading-contents ul { padding-inline-start: 1.4em; }
+.library-prose :is(h2, h3, h4, h5) { scroll-margin-top: 6rem; }
+.library-prose blockquote { border-inline-start: 3px solid var(--lab-rule); margin: 18px 0; padding-inline-start: 1em; }
+.library-prose .reading-annotation, .library-prose blockquote { color: var(--lab-accent); }
+.library-prose .reading-figure { display: inline-block; max-width: 100%; vertical-align: middle; cursor: zoom-in; }
+.reading-figure img { display: block; }
+.library-prose p:has(> .reading-figure:only-child) { margin: 20px 0; text-align: center; }
 @media (max-width: 700px) {
   .library-downloads { grid-template-columns: 1fr; }
 }
