@@ -254,7 +254,7 @@ Silicon-on-insulator (SOI) processing can produce thin probes of precisely contr
 
 Polyimide, parylene and SU-8 are examples. Flexible, biocompatible probes can reduce damage from brain micromotion. Their flexibility also makes them prone to buckling during insertion, so they may need an insertion aid.
 
-![Flexible polymer neural probes and insertion aids](figures/figure-11.png "[Mora Lopez, 2012, Fig. 2.6, p. 35](https://lirias.kuleuven.be/1732726). The thesis cites [Chen et al.](https://doi.org/10.1088/1741-2560/8/3/034001) for panel (a) and [Mercanzini et al.](https://doi.org/10.1016/j.sna.2007.07.027) for panel (b) (refs. 113 and 114).")
+![Flexible polymer neural probes and insertion aids](figures/figure-11.png "[Mora Lopez, 2012, Fig. 2.6, p. 35](https://lirias.kuleuven.be/1732726). For panel (a), the thesis lists [Y.-C. Chen et al.](https://doi.org/10.1088/1741-2560/8/3/034001) as ref. 113. The scanning electron micrograph labelled ‘PEG Microchannel’ is credited to [C.-H. Chen et al., Lab on a Chip (2011)](https://doi.org/10.1039/C0LC00718H) in [Kim et al., Sensors (2019), Fig. 3B](https://www.mdpi.com/1424-8220/19/5/1069#fig_body_display_sensors-19-01069-f003). For panel (b), the thesis credits [Mercanzini et al.](https://doi.org/10.1016/j.sna.2007.07.027) (ref. 114).")
 
 ##### Two challenges for implantable electrical probes
 
