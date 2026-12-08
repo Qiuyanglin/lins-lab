@@ -7,6 +7,7 @@ reviewed_work:
   et_al: true
   publication: "IEEE Symposium on VLSI Technology and Circuits"
   year: 2024
+  locator: "1–2"
   url: "https://doi.org/10.1109/VLSITechnologyandCir46783.2024.10631430"
 short_title: "高密度单片神经探针"
 reviewer: "王奕如"

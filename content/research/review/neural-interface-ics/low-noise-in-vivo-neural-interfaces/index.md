@@ -3,8 +3,9 @@ type: lab-reading-note
 preview_figure: figures/figure-44.png
 reviewed_work:
   title: "Design of Low-Noise Integrated Circuits for In Vivo Neural Interfaces"
-  authors: "Carolina Mora López"
+  authors: "Carolina Mora Lopez"
   publication: "KU Leuven 博士学位论文"
+  publication_en: "PhD thesis, KU Leuven"
   year: 2012
   url: "https://lirias.kuleuven.be/1732726"
 short_title: "在体神经接口的低噪声集成电路"
