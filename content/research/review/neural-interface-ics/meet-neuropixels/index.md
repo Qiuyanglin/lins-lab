@@ -6,7 +6,7 @@ reviewed_work:
   authors: "Diana Kwon"
   publication: "Nature"
   year: 2026
-  locator: "659, 259–261"
+  locator: "659(8139), 259–261"
   url: "https://doi.org/10.1038/d41586-026-03511-3"
 short_title: "从实验室到手术室：读《Nature》的 Neuropixels 特写"
 title: "文章评述：Meet Neuropixels: how probes that track hundreds of brain cells at once are revolutionizing neuroscience"

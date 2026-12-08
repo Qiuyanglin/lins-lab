@@ -3,7 +3,7 @@ type: lab-reading-note
 preview_figure: figures/figure-03.png
 reviewed_work:
   title: "Design and fabrication of CMOS-based neural probes for large-scale electrophysiology"
-  authors: "C. Mora López, A. Andrei, S. Wang, R. Van Hoof, S. Severi, N. Van Helleputte"
+  authors: "C. M. Lopez, A. Andrei, S. Wang, R. Van Hoof, S. Severi, N. Van Helleputte"
   publication: "IEEE International Electron Devices Meeting (IEDM)"
   year: 2019
   locator: "18.4.1–18.4.4"

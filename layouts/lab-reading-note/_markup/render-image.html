@@ -1,7 +1,8 @@
 {{- $alt := .PlainText -}}
 {{- $en := eq .Page.Language.Lang "en" -}}
 {{- $context := . -}}
-{{- with .Page.Resources.Get .Destination -}}
+{{- $original := partial "lab/reading-original-page.html" .Page -}}
+{{- with $original.Resources.Get .Destination -}}
   <span class="reading-illustration" role="figure" aria-label="{{ $alt }}">
     <a class="reading-figure" href="{{ .RelPermalink }}" aria-label="{{ if $en }}View full-size image{{ else }}查看原图{{ end }} · {{ $alt }}">
       {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}

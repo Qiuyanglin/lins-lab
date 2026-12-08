@@ -3,26 +3,14 @@
 <main class="lab-page lab-library library-note-page" id="lab-main">
   <div class="lab-shell">
     {{ partial "lab/library-header.html" . }}
-    {{ $originalLanguage := .Params.original_note_language }}
-    {{ if $originalLanguage }}
-      <p><a class="lab-link" href="#original-note">Read the author’s original notes in Chinese <span aria-hidden="true">↓</span></a></p>
-    {{ else }}
-      {{ partial "lab/reading-contents.html" (dict "page" . "english" $en) }}
-    {{ end }}
+    {{ $original := partial "lab/reading-original-page.html" . }}
+    {{ partial "lab/reading-contents.html" (dict "page" . "english" $en) }}
     <article class="library-prose">
       {{ .Content }}
-      {{ with $originalLanguage }}
-        {{ $original := partial "lab/reading-original-page.html" $ }}
-        <section class="reading-original" lang="{{ $original.Language.LanguageCode }}" aria-labelledby="original-note">
-          <h2 id="original-note" lang="en">Original reading notes in Chinese</h2>
-          {{ partial "lab/reading-contents.html" (dict "page" $original "english" false) }}
-          {{ $original.Content }}
-        </section>
-      {{ end }}
     </article>
     <footer class="library-footer-links">
       {{ $downloadName := printf "%s-review.pdf" (path.Base .RelPermalink) }}
-      {{ with .Resources.GetMatch "paper.pdf" }}<a class="lab-link" href="{{ .RelPermalink }}" download="{{ $downloadName }}">{{ if $en }}Download reading notes (PDF){{ else }}下载阅读笔记（PDF）{{ end }}</a>{{ end }}
+      {{ with $original.Resources.Get "paper.pdf" }}<a class="lab-link" href="{{ .RelPermalink }}" download="{{ $downloadName }}">{{ if and $en (eq $original.Language.Lang "zh") }}Download the Chinese notes (PDF){{ else if $en }}Download reading notes (PDF){{ else }}下载阅读笔记（PDF）{{ end }}</a>{{ end }}
       {{ with .Parent }}<a class="lab-link" href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">→</span></a>{{ end }}
     </footer>
   </div>
