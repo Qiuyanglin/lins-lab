@@ -5,7 +5,7 @@
     {{ partial "lab/library-header.html" . }}
     <section class="lab-section" aria-labelledby="library-notes-title">
       <div class="lab-section-heading"><h2 id="library-notes-title">{{ if $en }}Reading notes{{ else }}阅读笔记{{ end }}</h2></div>
-      {{ with .RegularPages.ByDate.Reverse }}
+      {{ with partial "lab/reading-topic-notes.html" . }}
         <div class="library-notes">
           {{ range $index, $note := . }}
             {{ $original := partial "lab/reading-original-page.html" . }}

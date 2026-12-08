@@ -8,10 +8,16 @@
           {{ with site.GetPage . }}
             {{ $topic := . }}
             <article class="library-topic-card">
-              {{ with .Resources.GetMatch "cover.png" }}
-                {{ $image := .Resize (printf "%dx webp q90" (math.Min 680 .Width | int)) }}
-                <a class="library-topic-image" href="{{ $topic.RelPermalink }}" aria-label="{{ $topic.Title }}">
-                  <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $topic.Title }}{{ if $en }}: topic illustration{{ else }}：主题示意图{{ end }}" loading="lazy" decoding="async">
+              {{ $covers := slice }}
+              {{ range .Params.cover_topics | default (slice .Path) }}
+                {{ with site.GetPage . }}{{ with .Resources.GetMatch "cover.png" }}{{ $covers = $covers | append . }}{{ end }}{{ end }}
+              {{ end }}
+              {{ with $covers }}
+                <a class="library-topic-image{{ if gt (len .) 1 }} library-topic-pair{{ end }}" href="{{ $topic.RelPermalink }}" aria-label="{{ $topic.Title }}">
+                  {{ range . }}
+                    {{ $image := .Resize (printf "%dx webp q90" (math.Min 680 .Width | int)) }}
+                    <img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ $topic.Params.cover_alt | default "" }}" loading="lazy" decoding="async">
+                  {{ end }}
                 </a>
               {{ end }}
               <div class="library-topic-copy">

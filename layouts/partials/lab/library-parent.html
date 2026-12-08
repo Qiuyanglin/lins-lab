@@ -1,0 +1,5 @@
+{{- $parent := .Parent -}}
+{{- with .Params.reading_topic -}}
+  {{- $parent = site.GetPage . -}}
+{{- end -}}
+{{- return $parent -}}

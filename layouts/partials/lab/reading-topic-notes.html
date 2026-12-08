@@ -1,0 +1,2 @@
+{{- $notes := .RegularPages | union (where site.RegularPages "Params.reading_topic" .Path) -}}
+{{- return $notes.ByDate.Reverse -}}

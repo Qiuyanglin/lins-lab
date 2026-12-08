@@ -2,7 +2,7 @@
 <header class="library-header">
   <nav class="library-breadcrumbs" aria-label="{{ if $en }}Breadcrumb{{ else }}当前位置{{ end }}">
     <a href="{{ "research/" | relLangURL }}">{{ if $en }}Research{{ else }}研究{{ end }}</a>
-    {{ with .Parent }}
+    {{ with partial "lab/library-parent.html" . }}
       {{ if ne .RelPermalink ("research/" | relLangURL) }}
         <span aria-hidden="true">/</span><a href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{ end }}
