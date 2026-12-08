@@ -6,6 +6,8 @@
 .library-topic-card { display: flex; flex-direction: column; border: 1px solid var(--lab-rule); border-radius: 4px; overflow: hidden; }
 .library-topic-image { display: block; position: relative; aspect-ratio: 2.2 / 1; overflow: hidden; background: var(--lab-soft); }
 .library-topic-image img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.library-topic-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.library-topic-pair img { position: static; min-height: 0; object-position: 5% center; }
 .library-topic-copy { display: flex; flex: 1; flex-direction: column; padding: 24px; }
 .lab-library .library-topic-copy h2 { font-size: 22px; }
 .library-topic-copy h2 a { color: var(--lab-ink); text-underline-offset: 4px; }
