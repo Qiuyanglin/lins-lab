@@ -1,5 +1,6 @@
 ---
 type: lab-reading-note
+original_note_language: zh
 short_title: "VCO-based ExG front end"
 reviewer: "Xinao Ji"
 title: "Paper Review: A 174.7-dB FoM, 2nd-Order VCO-Based ExG-to-Digital Front-End Using a Multi-Phase Gated-Inverted-Ring Oscillator Quantizer"
@@ -17,16 +18,6 @@ tags:
   - ExG
   - VCO-Based ADC
   - GIRO Quantizer
----
-
-## Paper
-
-**A 174.7-dB FoM, 2nd-Order VCO-Based ExG-to-Digital Front-End Using a Multi-Phase Gated-Inverted-Ring Oscillator Quantizer**
-
-**Reviewer:** Xinao Ji
-
-**Full Review:** [Read the Review Document (PDF)](/research/review/wearable-biomedical-ics/vco-exg/paper.pdf)
-
 ---
 
 ## Introduction
@@ -75,5 +66,3 @@ The design reduces the quantizer’s sensitivity to mismatch and uses time-domai
 This work illustrates how **time-domain quantizer design, second-order noise shaping, and electrode-interface optimization** can work together in a direct-digitization biopotential front-end. The GIRO quantizer addresses mismatch-related linearity limitations, input-dependent power consumption reduces energy use during normal recording, and input-impedance boosting supports the electrode interface.
 
 The wide input range helps prevent front-end saturation in the presence of motion artifacts; it does not directly remove those artifacts. Its benefit is to preserve the recorded waveform, including the underlying weak biopotential signal, for subsequent processing.
-
-For a detailed analysis of the second-order VCO architecture, multiphase GIRO quantizer, input-dependent power consumption, and input-impedance boosting circuit, please refer to the **[full review document](/research/review/wearable-biomedical-ics/vco-exg/paper.pdf)**.

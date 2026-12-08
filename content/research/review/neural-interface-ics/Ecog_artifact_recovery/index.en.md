@@ -1,5 +1,6 @@
 ---
 type: lab-reading-note
+original_note_language: zh
 short_title: "ECoG recording and artifact recovery"
 reviewer: "Yiru Wang"
 title: "Paper Review: A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End With Submillisecond Stimulation Artifact Recovery"
@@ -22,10 +23,6 @@ tags:
 ## Paper
 
 **A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End With Submillisecond Stimulation Artifact Recovery**
-
-**Reviewer:** Yiru Wang
-
-**Full review:** [View the Review Document (PDF)](/research/review/neural-interface-ics/ecog_artifact_recovery/paper.pdf)
 
 ---
 
@@ -75,5 +72,3 @@ Rather than relying solely on a wider input dynamic range or a complex artifact-
 This work is a strong example of a **fast-recovery direct-digitization neural front end**. Its key contribution is not to keep every large stimulation artifact within the ADC input range. Instead, it prevents phase wrapping in the time-domain quantizer after an overrange event, allowing normal recording to resume within one decimated output sample.
 
 The design also combines scalable Gm-C and CCO circuits, per-pixel decimation, and distributed timing generation to support multiple recording bandwidths, proportional power scaling, and future expansion toward large-scale arrays.
-
-For a detailed discussion of the PVG FF architecture, Gm-C integrator, CCO, fast-recovery phase quantizer, and digital back end, please refer to the **[full review document](/research/review/neural-interface-ics/ecog_artifact_recovery/paper.pdf)**.

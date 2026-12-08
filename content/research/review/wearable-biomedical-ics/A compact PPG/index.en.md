@@ -1,5 +1,6 @@
 ---
 type: lab-reading-note
+original_note_language: zh
 short_title: "Compact PPG photocurrent readout"
 reviewer: "Xinao Ji"
 title: "Paper Review: A Compact Photocurrent Recording IC With High-Linearity Dual PWM Buffered R-DACs"
@@ -17,16 +18,6 @@ tags:
   - PPG
   - VCO-Based ADC
   - PWM DAC
----
-
-## Paper
-
-**A Compact Photocurrent Recording IC With High-Linearity Dual PWM Buffered R-DACs**
-
-**Reviewer:** Xinao Ji
-
-**Full review:** [View the Review Document (PDF)](/research/review/wearable-biomedical-ics/a-compact-ppg/paper.pdf)
-
 ---
 
 ## Introduction
@@ -78,5 +69,3 @@ This work is a representative example of a **high-dynamic-range direct-digitizat
 The dual PWM approach reduces the number of analog elements required by the fine DAC and suppresses even-order harmonics through symmetric pulse placement. The digital IIR feedback loop, loop-gain calibration, and saturation feedforward path further maintain the system’s dynamic performance in the presence of parasitic capacitance and large input-current transitions.
 
 Overall, the work demonstrates how passive integration, time-domain quantization, digital feedback, and coarse-fine DACs can be combined into a compact photocurrent acquisition system suitable for wearable PPG applications.
-
-For a detailed discussion of the passive integrator, VCO-based quantizer, dual PWM buffered R-DAC, digital loop-gain calibration, and saturation-detection feedforward path, please refer to the **[full review document](/research/review/wearable-biomedical-ics/a-compact-ppg/paper.pdf)**.

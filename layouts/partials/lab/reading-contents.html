@@ -1,0 +1,6 @@
+{{ if ge (len .page.Fragments.Identifiers) 6 }}
+  <details class="reading-contents">
+    <summary>{{ if .english }}Contents{{ else }}本文目录{{ end }}</summary>
+    {{ .page.TableOfContents }}
+  </details>
+{{ end }}
