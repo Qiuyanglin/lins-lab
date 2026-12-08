@@ -1,5 +1,12 @@
 ---
 type: lab-reading-note
+preview_figure: figures/figure-44.png
+reviewed_work:
+  title: "Design of Low-Noise Integrated Circuits for In Vivo Neural Interfaces"
+  authors: "Carolina Mora López"
+  publication: "KU Leuven 博士学位论文"
+  year: 2012
+  url: "https://lirias.kuleuven.be/1732726"
 short_title: "在体神经接口的低噪声集成电路"
 title: "博士论文评述：Design of Low-Noise Integrated Circuits for In Vivo Neural Interfaces"
 reviewer: "劳嘉杰"
@@ -8,10 +15,6 @@ date: 2026-12-08
 summary: "沿着电极与组织的界面、放大器和两款实测芯片，阅读 Carolina Mora López 关于在体神经记录的博士论文。"
 tags: [Neural Interface Review, Neural Recording, Neural Probe, CMOS]
 ---
-
-## 阅读文献
-
-Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neural Interfaces*，博士学位论文，KU Leuven，2012。[鲁汶大学论文馆藏](https://lirias.kuleuven.be/1732726)
 
 ## 核心内容
 
@@ -31,7 +34,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - 神经疾病的巨大负担：全球有数亿人受视觉/听觉障碍、帕金森症、癫痫、痴呆等神经系统疾病影响，医疗成本高昂。<em class="reading-annotation">（原文此处列举了非常多的调研数据，在写研究动机时充分调研并列数据是很有必要的）</em>
 
-![植入式神经器件作用部位及对应适应证示意](figures/figure-01.jpg)
+![神经系统疾病及其影响的功能](figures/figure-01.png "[Mora López，2012，图 1.1（第 12 页）](https://lirias.kuleuven.be/1732726)")
 
 - 神经植入物的定义：神经植入物是与特定大脑区域（例如皮层、海马）接触的医疗设备，电刺激 和/或 记录单个神经元或神经元群的信号。
 
@@ -55,7 +58,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - 系统构成：包含电子传感器、处理单元（进行信号放大、滤波和特征提取）以及电刺激系统。
 
-![感觉假体的传感、信号处理和神经刺激通路](figures/figure-02.jpg)
+![感觉假体的传感、信号处理和神经刺激通路](figures/figure-02.png "[Mora López，2012，图 1.2（第 14 页）](https://lirias.kuleuven.be/1732726)")
 
 - 控制模式：目前通常为开环控制（不接收大脑的反馈信号）。
 
@@ -115,7 +118,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
     3. 植入脑组织的电极阵列：implanted electrode array
 
-![脑起搏器的可编程控制与脑内刺激通路](figures/figure-03.jpg)
+![脑起搏器的可编程控制与脑内刺激通路](figures/figure-03.png "[Mora López，2012，图 1.3（第 17 页）](https://lirias.kuleuven.be/1732726)")
 
 - 操作模式：传统上为开环系统。刺激参数（幅度、脉宽、频率）主要靠医生在手术中或术后试错法手动调整。
 
@@ -137,7 +140,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
     3. 应用设备（如机械臂、外骨骼、计算机光标、语音处理器等）
 
-![脑机接口采集与处理神经信号并控制外部设备的框图](figures/figure-04.jpg)
+![脑机接口采集与处理神经信号并控制外部设备的框图](figures/figure-04.png "[Mora López，2012，图 1.4（第 19 页）](https://lirias.kuleuven.be/1732726)")
 
 - 技术分类：
 
@@ -193,7 +196,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - 动作电位 (APs/Spikes)：一个瞬态过程（约1-5 ms），在此期间膜电位快速且显著变化，反转其极性。其源于细胞膜对Na⁺和K⁺通透性的瞬态变化。在体内记录时，AP的幅度随距离衰减严重，且受电极尺寸影响（大电极会产生平均效应）。
 
-![细胞内与细胞外电极记录的动作电位波形比较](figures/figure-05.jpg)
+![细胞内与细胞外电极记录的动作电位波形比较](figures/figure-05.png "[Mora López，2012，图 2.1（第 24 页）](https://lirias.kuleuven.be/1732726)")
 
 - 记录位置分类：
 
@@ -205,7 +208,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
     - AP (高频场)：记录单细胞活动。
 
-![EEG、ECoG、局部场电位和动作电位对应的脑组织记录位置](figures/figure-06.jpg)
+![EEG、ECoG、局部场电位和动作电位对应的脑组织记录位置](figures/figure-06.png "[Mora López，2012，图 2.2（第 25 页）](https://lirias.kuleuven.be/1732726)")
 
 - 信号特征与设计挑战：
 
@@ -213,7 +216,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
     - 频率：低频如EEG (1-100 Hz)、LFP (1-300 Hz)；高频如AP (300-10,000 Hz)。并包含特定脑波频段（delta, theta, alpha, beta, gamma）。
 
-      ![各类神经信号的幅度及频率范围](figures/figure-07.jpg)
+      ![各类神经信号的幅度及频率范围](figures/figure-07.png "[Mora López，2012，图 2.3（第 26 页）](https://lirias.kuleuven.be/1732726)")
 
     - 挑战：需要极低的输入参考噪声（高SNR），同时面临极高的直流偏移（DC Offset），必须通过极低截止频率的高通滤波器去除。
 
@@ -229,7 +232,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 衡量了神经探针从单个电极记录所需的组织损伤程度。定义为
 
-![横截面积系数等于探针杆横截面积除以杆上电极数](figures/figure-08.jpg)
+![横截面积系数等于探针杆横截面积除以杆上电极数](figures/figure-08.png "[Mora López，2012，式 2.1（第 28 页）](https://lirias.kuleuven.be/1732726)")
 
 其中Acs是探针杆的横截面积，单位为μm²，Nelec是一个杆中的电极数量
 
@@ -237,7 +240,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 如铂铱合金、钨丝。制造简单、成本低，但难以实现高密度阵列，仅尖端可记录。
 
-![金属基神经探针与电极阵列实物及扫描电镜图](figures/figure-09.jpg)
+![金属基神经探针与电极阵列实物及扫描电镜图](figures/figure-09.png "[Mora López，2012，图 2.4（第 31 页）](https://lirias.kuleuven.be/1732726)")
 
 ##### 硅基探针
 
@@ -249,7 +252,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - imec/IMTEK探针：使用商业CMOS工艺结合后CMOS微加工制造，用于塑造探针和定义记录位点。在杆中集成了CMOS开关，以选择256个电极中的8个连接到外部记录电路。这种技术的优点是可以将大量密集的电极阵列放置在杆中，提高记录的空间分辨率，并允许事后选择沿杆的不同目标。
 
-![不同硅基微电极阵列和有源神经探针实物](figures/figure-10.jpg)
+![不同硅基微电极阵列和有源神经探针实物](figures/figure-10.png "[Mora López，2012，图 2.5（第 33 页）](https://lirias.kuleuven.be/1732726)")
 
 绝缘体上硅（SOI）技术也被引入用于制造具有非常精确厚度的薄神经探针。在这种技术中，绝缘层（通常是二氧化硅（SiO₂））用作蚀刻停止层，探针的最终厚度由器件硅层的厚度定义。这种方法的缺点是可增加SOI晶片和制造工艺的成本。
 
@@ -257,7 +260,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 如聚酰亚胺、聚对二甲苯、SU-8。柔性好，生物相容性高，减少脑微动损伤。但插入时易弯曲，需要特殊辅助工具。
 
-![聚合物基柔性神经探针及植入辅助结构的实物照片](figures/figure-11.jpg)
+![聚合物基柔性神经探针及植入辅助结构的实物照片](figures/figure-11.png "[Mora López，2012，图 2.6（第 35 页）](https://lirias.kuleuven.be/1732726)")
 
 ##### 可植入电神经探针技术的基本挑战
 
@@ -305,7 +308,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
     - *分布式 (Distributed)*：探针与电路分离（线缆长，易引入噪声）。
 
-![合并式、混合式与分布式神经接口系统架构](figures/figure-12.jpg)
+![合并式、混合式与分布式神经接口系统架构](figures/figure-12.png "[Mora López，2012，图 2.7（第 39 页）](https://lirias.kuleuven.be/1732726)")
 
 芯片内微系统架构：
 
@@ -315,7 +318,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - *图2.8c*：AMUX → 模拟传输。功耗面积最小，但极易引入串扰。
 
-![模拟复用、数字复用和模拟传出的三种电生理读出架构](figures/figure-13.jpg)
+![模拟复用、数字复用和模拟传出的三种电生理读出架构](figures/figure-13.png "[Mora López，2012，图 2.8（第 40 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 2.4.2 神经放大器 (Neural Amplifiers)
 
@@ -327,7 +330,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - OTA的理想输入参考噪声：
 
-![OTA 理想输入参考噪声与偏置电流和带宽的近似关系](figures/figure-14.jpg)
+![OTA 理想输入参考噪声与偏置电流和带宽的近似关系](figures/figure-14.png "[Mora López，2012，式 2.2（第 43 页）](https://lirias.kuleuven.be/1732726)")
 
 其中k是玻尔兹曼常数，T是绝对温度，UT是热电压，κ是亚阈值栅极耦合系数，ID是每个输入晶体管中的标称电流，BW是放大器的-3dB带宽。
 
@@ -335,11 +338,11 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
     - NEF (噪声效率因子)：将给定设计的噪声、功耗和带宽与参考双极结型晶体管（BJT）放大器进行缩放。
 
-      ![噪声效率因子 NEF 与输入参考噪声、总电流和带宽的关系式](figures/figure-15.jpg)
+      ![噪声效率因子 NEF 与输入参考噪声、总电流和带宽的关系式](figures/figure-15.png "[Mora López，2012，式 2.3（第 44 页）](https://lirias.kuleuven.be/1732726)")
 
     - PEF (功率效率因子)：用以考虑不同电源电压。
 
-![功率效率因子 PEF 等于噪声效率因子平方乘以供电电压](figures/figure-16.jpg)
+![功率效率因子 PEF 等于噪声效率因子平方乘以供电电压](figures/figure-16.png "[Mora López，2012，式 2.5（第 45 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 2.4.3 滤波技术 (Filtering Techniques)
 
@@ -347,7 +350,7 @@ Carolina Mora López，*Design of Low-Noise Integrated Circuits for In Vivo Neur
 
 - 有源高通滤波架构（图2.9）：(a) 电容耦合至高阻；(b) 电容耦合+闭环OTA（最常用）；(c) 前向低通滤波后相减；(d) 反馈路径低通滤波后相减。
 
-![实现神经放大器高通滤波的四种电路结构](figures/figure-17.jpg)
+![实现神经放大器高通滤波的四种电路结构](figures/figure-17.png "[Mora López，2012，图 2.9（第 46 页）](https://lirias.kuleuven.be/1732726)")
 
 - 实现超大电阻（TΩ级）的方法：使用弱反型区MOS管（伪电阻，易受工艺偏差影响且非线性）、MOS-双极伪电阻（Harrison提出，最常用）、或超低偏置OTA。
 
@@ -443,7 +446,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 常用阻抗模型分类（物理量含义见前文）：
 
-  ![由电容、常相位元件、电荷转移电阻和扩散元件构成的四类界面模型](figures/figure-18.jpg)
+  ![由电容、常相位元件、电荷转移电阻和扩散元件构成的四类界面模型](figures/figure-18.png "[Mora López，2012，图 3.1（第 58 页）](https://lirias.kuleuven.be/1732726)")
 
     - 理想模型：双电层电容 (Cd)，视为平行板电容器。
 
@@ -457,13 +460,13 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 本文采用的拟合模型：包含伪电容 (Cϕ)、Rct、Cdl、Rb 和寄生分流电容 (Csh)
 
-![含伪电容、双电层电容和寄生分流电容的界面阻抗模型](figures/figure-19.jpg)
+![含伪电容、双电层电容和寄生分流电容的界面阻抗模型](figures/figure-19.png "[Mora López，2012，图 3.2（第 60 页）](https://lirias.kuleuven.be/1732726)")
 
 - 实验结论：
 
     - 对直径5、10、25、50 μm的Pt（铂）和TiN（氮化钛）电极进行表征。
 
-      ![不同直径 Pt 和 TiN 电极的实测阻抗频谱](figures/figure-20.jpg)
+      ![不同直径 Pt 和 TiN 电极的实测阻抗频谱](figures/figure-20.png "[Mora López，2012，图 3.3（第 61 页）](https://lirias.kuleuven.be/1732726)")
 
     - 直径较小的电极表现出较大的阻抗。所有电极在中等频率下表现出强电容行为，即其阻抗随频率成反比下降。与Pt电极相比，TiN电极在1 kHz下表现出略高的阻抗。
 
@@ -471,17 +474,17 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 总噪声构成：
 
-  ![系统总噪声方差由生物、电极、组织和电路噪声贡献组成](figures/figure-21.jpg)
+  ![系统总噪声方差由生物、电极、组织和电路噪声贡献组成](figures/figure-21.png "[Mora López，2012，式 3.3（第 64 页）](https://lirias.kuleuven.be/1732726)")
 
-  ![电极、组织和放大器前端的等效噪声模型](figures/figure-22.jpg)
+  ![电极、组织和放大器前端的等效噪声模型](figures/figure-22.png "[Mora López，2012，图 3.4（第 63 页）](https://lirias.kuleuven.be/1732726)")
 
     1. 组织噪声 (Tissue noise，Vn,tissue)：溶液/扩散 或 组织/encapsulation电阻（Rb）产生的热噪声
 
-       ![组织电阻热噪声与温度、电阻和带宽的关系式](figures/figure-23.jpg)
+       ![组织电阻热噪声与温度、电阻和带宽的关系式](figures/figure-23.png "[Mora López，2012，式 3.1（第 63 页）](https://lirias.kuleuven.be/1732726)")
 
     2. 电极噪声 (electrode noise，Vn,elec)：由电阻 Rct 产生的热噪声被 Rct 和 Cdl 低通滤波后的结果
 
-       ![电极热噪声在给定频带内的积分表达式](figures/figure-24.jpg)
+       ![电极热噪声在给定频带内的积分表达式](figures/figure-24.png "[Mora López，2012，式 3.2（第 64 页）](https://lirias.kuleuven.be/1732726)")
 
     3. 电路噪声 (recording electronic circuits noise，Vn,circ)：放大器的输入参考噪声（来自热噪声+闪烁噪声）。
 
@@ -489,7 +492,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 信号衰减因子 (β)：对于微小的高阻抗电极，电极阻抗 (Zelec) 与放大器的输入阻抗 (Zin) 及寄生分流阻抗 (Zsh) 形成分压器，会衰减信号和除电路噪声外的所有噪声。
 
-![由电极、放大器输入及分流阻抗决定的信号衰减系数平方](figures/figure-25.jpg)
+![由电极、放大器输入及分流阻抗决定的信号衰减系数平方](figures/figure-25.png "[Mora López，2012，式 3.4（第 64 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 3.3.1 体外噪声预测与测量 (In Vitro)
 
@@ -547,7 +550,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 整体架构：
 
-  ![16 通道可编程神经记录系统的通道、复用和缓冲架构](figures/figure-26.jpg)
+  ![16 通道可编程神经记录系统的通道、复用和缓冲架构](figures/figure-26.png "[Mora López，2012，图 4.1（第 75 页）](https://lirias.kuleuven.be/1732726)")
 
     - 包含16个交流耦合（AC-coupled）全差分输入通道（全差分架构保证了高CMRR和高PSRR）
 
@@ -563,7 +566,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 架构：全差分折叠共源共栅 OTA，闭环增益固定为50。
 
-![全差分折叠共源共栅前置放大器原理图](figures/figure-27.jpg)
+![全差分折叠共源共栅前置放大器原理图](figures/figure-27.png "[Mora López，2012，图 4.2(a)（第 77 页）](https://lirias.kuleuven.be/1732726)")
 
 - 噪声设计：<em class="reading-annotation">（这一部分原文分析的非常精彩细致，在4.2.1节，建议直接读原文）</em>
 
@@ -589,7 +592,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 共模反馈 (CMFB)：采用连续时间CMFB电路稳定输出共模电压。
 
-![稳定全差分放大器输出共模电压的连续时间反馈电路](figures/figure-28.jpg)
+![稳定全差分放大器输出共模电压的连续时间反馈电路](figures/figure-28.png "[Mora López，2012，图 4.2(b)（第 77 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 4.2.2 滤波器 (Filters)
 
@@ -601,7 +604,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
     - 通过电流模式 DAC（下图）调节伪电阻的栅极电压，实现6档预定义的高通截止频率（3档用于AP，3档用于LFP）。设计参数见表4.II。
 
-![调节伪电阻栅极偏置电压的电流模式 DAC](figures/figure-29.jpg)
+![调节伪电阻栅极偏置电压的电流模式 DAC](figures/figure-29.png "[Mora López，2012，图 4.3（第 80 页）](https://lirias.kuleuven.be/1732726)")
 
 - 低通滤波 (LPF)：
 
@@ -617,19 +620,19 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 输出缓冲器（下图）：采用轨到轨（Rail-to-Rail）架构（基于 recycling folded-cascode），用于驱动外部最大 70 pF 的负载（如ADC）。建立时间 <1 μs。
 
-![驱动外部模数转换器的轨到轨输出缓冲器电路](figures/figure-30.jpg)
+![驱动外部模数转换器的轨到轨输出缓冲器电路](figures/figure-30.png "[Mora López，2012，图 4.4（第 82 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 4.2.4 数字配置 (Digital Configuration)
 
 - 通过 112 位串入并出移位寄存器配置每个通道（7位/通道：3位增益、3位HPF、1位LPF）。下图显示了配置时序（从Ch16到Ch1，先HPF后LPF最后Gain）。
 
-![112 位移位寄存器配置各通道增益与滤波的时序图](figures/figure-31.jpg)
+![112 位移位寄存器配置各通道增益与滤波的时序图](figures/figure-31.png "[Mora López，2012，图 4.5（第 83 页）](https://lirias.kuleuven.be/1732726)")
 
 ### 4.3 实验结果 (Experimental Results)
 
 - 工艺与面积：0.35 μm AMIS CMOS工艺，核心面积 4.1×3.8 mm²，单通道面积 0.76 mm²。
 
-![16 通道神经记录芯片的显微照片与主要模块位置](figures/figure-32.jpg)
+![16 通道神经记录芯片的显微照片与主要模块位置](figures/figure-32.png "[Mora López，2012，图 4.6（第 84 页）](https://lirias.kuleuven.be/1732726)")
 
 - 性能指标（表4.IV & 表4.V）：<em class="reading-annotation">（建议直接读原文对测量数据的分析）</em>
 
@@ -645,17 +648,17 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
     对于所有频率范围，可以数字编程大约100、200、500、1000、2000、3000、4000和6000的增益。高通滤波器的测量-3 dB可编程截止频率为2.6、5.6、13.4、213、323和572 Hz，低通滤波器的可编程截止频率为230 Hz和6.2 kHz
 
-    ![不同增益和截止频率设置下的实测通道频率响应](figures/figure-33.jpg)
+    ![不同增益和截止频率设置下的实测通道频率响应](figures/figure-33.png "[Mora López，2012，图 4.7（第 87 页）](https://lirias.kuleuven.be/1732726)")
 
     输入参考噪声（图4.8）用频谱分析仪针对不同的可编程模式测量：
 
     当从1 Hz到6 kHz积分时计算为2.3至2.9 μVrms
 
-    ![局部场电位和动作电位记录模式的实测输入参考噪声频谱](figures/figure-34.jpg)
+    ![局部场电位和动作电位记录模式的实测输入参考噪声频谱](figures/figure-34.png "[Mora López，2012，图 4.8（第 88 页）](https://lirias.kuleuven.be/1732726)")
 
     CMRR也用频谱分析仪测量
 
-![局部场电位和动作电位模式下实测的共模抑制比随频率变化](figures/figure-35.jpg)
+![局部场电位和动作电位模式下实测的共模抑制比随频率变化](figures/figure-35.png "[Mora López，2012，图 4.9（第 88 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 4.3.2 体外测量 (In Vitro Measurements)（读原文）
 
@@ -703,7 +706,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 整体架构：探针杆长10 mm、宽100 μm，包含455个电极（分35组，每组13个，节距35 μm）。探针主体包含52个并行记录通道、13个10位SAR ADC以及数字控制接口（SPI）。需要配置电极选择和信号调理寄存器。
 
-![Cerebro 探针柄与探针主体的系统架构](figures/figure-36.jpg)
+![Cerebro 探针柄与探针主体的系统架构](figures/figure-36.png "[Mora López，2012，图 5.5（第 106 页）](https://lirias.kuleuven.be/1732726)")
 
 - 低功耗与面积约束：像素放大器必须在 35×35 μm²内完成，且整体散热温升不得超过1℃（探针杆功耗<1 mW，主体<8.5 mW）。
 
@@ -711,7 +714,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 采用闭环共源极 (Common-source) 架构
 
-![Cerebro 像素放大器及短接恢复开关](figures/figure-37.jpg)
+![Cerebro 像素放大器及短接恢复开关](figures/figure-37.png "[Mora López，2012，图 5.6（第 107 页）](https://lirias.kuleuven.be/1732726)")
 
 - 增益：固定增益 20。由于单管开环增益有限（217），实际闭环增益受寄生电容和反馈网络限制。
 
@@ -725,7 +728,7 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 具备“组 (Group)”和“子组 (Sub-group/Tetrode)”选择功能。每次可激活52个电极，可以选择四个连续组以覆盖约1 mm的记录长度，也可以选择沿杆的13个不同子组
 
-![像素分组、子组选择和并行电极寻址示意](figures/figure-38.jpg)
+![像素分组、子组选择和并行电极寻址示意](figures/figure-38.png "[Mora López，2012，图 5.7（第 110 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 5.3.3 - 5.3.5 记录通道、缓冲器与ADC
 
@@ -733,17 +736,17 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 输出缓冲器：驱动ADC的电容阵列，需在4.16 μs内达到0.1%的建立精度（轨到轨两级OTA）
 
-![用于驱动 ADC 的两级输出缓冲器晶体管电路](figures/figure-39.jpg)
+![用于驱动 ADC 的两级输出缓冲器晶体管电路](figures/figure-39.png "[Mora López，2012，图 5.9（第 113 页）](https://lirias.kuleuven.be/1732726)")
 
 - ADC：13个 10-bit SAR ADC（图5.10），采用底极板采样和自定时位循环。电容DAC使用共质心布局匹配。控制逻辑见原文。
 
-![10 位逐次逼近 ADC 的采样网络、比较器和数字控制逻辑](figures/figure-40.jpg)
+![10 位逐次逼近 ADC 的采样网络、比较器和数字控制逻辑](figures/figure-40.png "[Mora López，2012，图 5.10（第 115 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 5.3.6 阻抗测量电路 (Impedance-Measurement)
 
 - 为了在实验前筛除损坏的电极，集成了阻抗测试功能。通过向选定电极注入 1 kHz 的 ±500 nA 方波电流（旁路像素放大器），通过测量电压响应即可推算电极阻抗。
 
-![使用方波测试电流和读出通道测量电极阻抗的框图](figures/figure-41.jpg)
+![使用方波测试电流和读出通道测量电极阻抗的框图](figures/figure-41.png "[Mora López，2012，图 5.12（第 118 页）](https://lirias.kuleuven.be/1732726)")
 
 #### 5.3.7 - 5.3.9 数字控制、偏置与刺激
 
@@ -753,13 +756,13 @@ Warburg阻抗（W）：法拉第过程中离子向/从界面扩散产生，该�
 
 - 刺激能力：尖端和两个方形电极可直接连接焊盘提供外部刺激；其余方形电极可通过开关复用一条刺激线（限压3.3V），刺激时对应像素放大器关闭。
 
-![探针尖端与可选择刺激电极的连线示意](figures/figure-42.jpg)
+![探针尖端与可选择刺激电极的连线示意](figures/figure-42.png "[Mora López，2012，图 5.16（第 123 页）](https://lirias.kuleuven.be/1732726)")
 
 ### 5.4 实验结果 (Experimental Results)
 
-![Cerebro 芯片照片和版图，标出探针柄、52 个记录通道、ADC 与数字控制模块](figures/figure-43.jpg)
+![Cerebro 芯片照片和版图，标出探针柄、52 个记录通道、ADC 与数字控制模块](figures/figure-43.png "[Mora López，2012，图 5.17（第 124 页）](https://lirias.kuleuven.be/1732726)")
 
-![Cerebro 探针与头戴记录装置的实物尺寸对照](figures/figure-44.jpg)
+![Cerebro 探针与头戴记录装置的实物尺寸对照](figures/figure-44.png "[Mora López，2012，图 5.24（第 133 页）](https://lirias.kuleuven.be/1732726)")
 
 - 工艺与面积：TSMC 0.18 μm CMOS工艺。探针杆 100 μm×10 mm，主体 2.9×3.3 mm²。
 

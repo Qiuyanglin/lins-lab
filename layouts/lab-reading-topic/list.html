@@ -7,13 +7,24 @@
       <div class="lab-section-heading"><h2 id="library-notes-title">{{ if $en }}Reading notes{{ else }}阅读笔记{{ end }}</h2></div>
       {{ with .RegularPages.ByDate.Reverse }}
         <div class="library-notes">
-          {{ range . }}
+          {{ range $index, $note := . }}
+            {{ $original := partial "lab/reading-original-page.html" . }}
             <article class="library-note">
-              <p class="library-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ with .Params.reviewer }}<span>{{ . }}</span>{{ end }}</p>
-              <h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></h3>
-              <p class="library-note-summary">{{ .Params.summary }}</p>
-              <div class="library-note-links">
-                <a class="lab-link" href="{{ .RelPermalink }}">{{ if $en }}Read full note{{ else }}阅读全文{{ end }} <span aria-hidden="true">→</span></a>
+              {{ with $original.Params.preview_figure }}
+                {{ with $original.Resources.Get . }}
+                  {{ $preview := .Fit "480x320 webp q90" }}
+                  <a class="reading-thumb" href="{{ $note.RelPermalink }}" aria-label="{{ $note.Params.short_title | default $note.Title }}">
+                    <img src="{{ $preview.RelPermalink }}" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="" {{ if $index }}loading="lazy"{{ else }}loading="eager"{{ end }} decoding="async">
+                  </a>
+                {{ end }}
+              {{ end }}
+              <div class="reading-card-copy">
+                <p class="library-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ with .Params.reviewer }}<span>{{ if $en }}Review notes by {{ else }}读书笔记 · {{ end }}{{ . }}</span>{{ end }}</p>
+                <h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></h3>
+                <p class="library-note-summary">{{ .Params.summary }}</p>
+                <div class="library-note-links">
+                  <a class="lab-link" href="{{ .RelPermalink }}">{{ if $en }}Read full note{{ else }}阅读全文{{ end }} <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
           {{ end }}

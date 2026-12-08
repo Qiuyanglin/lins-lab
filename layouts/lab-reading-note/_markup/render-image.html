@@ -1,15 +1,33 @@
 {{- $alt := .PlainText -}}
 {{- $en := eq .Page.Language.Lang "en" -}}
+{{- $context := . -}}
 {{- with .Page.Resources.Get .Destination -}}
-  <a class="reading-figure" href="{{ .RelPermalink }}" aria-label="{{ if $en }}View full-size image{{ else }}查看原图{{ end }} · {{ $alt }}">
-    {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}
-      {{- $preview := . -}}
-      {{- if gt .Width 1000 }}{{ $preview = .Resize "900x webp q92" }}{{ end -}}
-      <img src="{{ $preview.RelPermalink }}"{{ if gt .Width 1000 }} srcset="{{ $preview.RelPermalink }} {{ $preview.Width }}w, {{ .RelPermalink }} {{ .Width }}w" sizes="(max-width: 940px) 100vw, 900px"{{ end }} width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
-    {{- else -}}
-      <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  <span class="reading-illustration" role="figure" aria-label="{{ $alt }}">
+    <a class="reading-figure" href="{{ .RelPermalink }}" aria-label="{{ if $en }}View full-size image{{ else }}查看原图{{ end }} · {{ $alt }}">
+      {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}
+        {{- $preview := . -}}
+        {{- $large := . -}}
+        {{- if gt .Width 1600 -}}
+          {{- $large = .Resize "1600x webp q94" -}}
+        {{- else if eq .MediaType.SubType "png" -}}
+          {{- $large = .Process "webp q94" -}}
+        {{- end -}}
+        {{- if gt .Width 1000 -}}
+          {{- $preview = .Resize "900x webp q94" -}}
+        {{- else -}}
+          {{- $preview = $large -}}
+        {{- end -}}
+        <img src="{{ $preview.RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}"
+             {{- if gt $large.Width $preview.Width }} srcset="{{ $preview.RelPermalink }} {{ $preview.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="(max-width: 940px) 100vw, 900px"{{ end }}
+             loading="{{ if eq $context.Ordinal 0 }}eager{{ else }}lazy{{ end }}" decoding="async">
+      {{- else -}}
+        <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+      {{- end -}}
+    </a>
+    {{- with $context.Title -}}
+      <span class="reading-caption">{{ $alt }} <span class="reading-credit">{{ if $en }}Source · {{ else }}出处 · {{ end }}{{ $context.Page.RenderString (dict "display" "inline") . }}</span></span>
     {{- end -}}
-  </a>
+  </span>
 {{- else -}}
   <img src="{{ .Destination | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
 {{- end -}}

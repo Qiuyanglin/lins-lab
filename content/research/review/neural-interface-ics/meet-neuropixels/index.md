@@ -1,5 +1,13 @@
 ---
 type: lab-reading-note
+preview_figure: figures/intraoperative-neuropixels.png
+reviewed_work:
+  title: "Meet Neuropixels: how probes that track hundreds of brain cells at once are revolutionizing neuroscience"
+  authors: "Diana Kwon"
+  publication: "Nature"
+  year: 2026
+  locator: "659, 259–261"
+  url: "https://doi.org/10.1038/d41586-026-03511-3"
 short_title: "从实验室到手术室：读《Nature》的 Neuropixels 特写"
 title: "文章评述：Meet Neuropixels: how probes that track hundreds of brain cells at once are revolutionizing neuroscience"
 reviewer: "劳嘉杰"
@@ -9,13 +17,9 @@ summary: "从神经科学家的使用体验出发，了解高密度探针能回�
 tags: [Neural Interface Review, Neural Recording, Neuropixels]
 ---
 
-## 阅读文献
-
-Diana Kwon，*Meet Neuropixels: how probes that track hundreds of brain cells at once are revolutionizing neuroscience*，技术特写，*Nature*，659 卷，259–261 页，2026。[原文 DOI](https://doi.org/10.1038/d41586-026-03511-3)
-
 一篇《Nature》的技术特写（Technology Feature）文章。从应用的角度再看Neuropixels，是一种截然不同的视角。也让我们作为设计者更好的了解神经探针是如何在临床上应用的。
 
-[查看《Nature》原文中的术中探针照片（Mihaly Kollo/UCLH）](https://www.nature.com/articles/d41586-026-03511-3)
+![Neuropixels 在手术中用于人脑的照片。](figures/intraoperative-neuropixels.png "[Mihaly Kollo / UCLH 摄影，见《Nature》原图](https://media.nature.com/lw767/magazine-assets/d41586-026-03511-3/d41586-026-03511-3_53916532.jpg)")
 
 ## 一、核心技术优势
 

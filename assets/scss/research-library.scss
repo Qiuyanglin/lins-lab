@@ -26,9 +26,17 @@
 .library-external-links a { text-underline-offset: 4px; }
 .library-note { padding: 28px 0; border-top: 1px solid var(--lab-rule); max-width: 900px; }
 .library-note:first-child { padding-top: 0; border-top: 0; }
+.library-note:has(.reading-thumb) { display: grid; grid-template-columns: minmax(140px, 22%) minmax(0, 1fr); align-items: start; gap: 24px; }
+.reading-thumb { display: grid; place-items: center; aspect-ratio: 3 / 2; background: #fff; border: 1px solid var(--lab-rule); border-radius: 3px; overflow: hidden; }
+.reading-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .lab-library .library-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--lab-muted); font-size: 13px; margin: 0 0 10px; }
 .library-header .library-meta { margin-top: 20px; margin-bottom: 16px; }
 .library-byline { color: var(--lab-ink); font-weight: 600; }
+.reading-reference { margin-top: 20px; padding-inline-start: 16px; border-inline-start: 2px solid var(--lab-rule); }
+.lab-library .reading-reference h2 { margin: 0 0 4px; font-size: 15px; }
+.lab-library .reading-reference p { margin: 0; font-size: 14px; color: var(--lab-muted); line-height: 1.65; }
+.reading-reference cite { font-style: normal; }
+.reading-reference a { color: var(--lab-ink); text-decoration: underline; text-underline-offset: 3px; }
 .library-note h3 { font-size: 22px; }
 .library-note h3 a { color: var(--lab-ink); text-underline-offset: 4px; }
 .lab-library .library-note-summary { margin: 12px 0 16px; color: var(--lab-muted); font-size: 15px; }
@@ -52,13 +60,17 @@
 .library-prose :is(h2, h3, h4, h5) { scroll-margin-top: 6rem; }
 .library-prose blockquote { border-inline-start: 3px solid var(--lab-rule); margin: 18px 0; padding-inline-start: 1em; }
 .library-prose .reading-annotation, .library-prose blockquote { color: var(--lab-accent); }
-.library-prose .reading-figure { display: inline-block; max-width: 100%; vertical-align: middle; cursor: zoom-in; }
+.reading-illustration { display: block; margin: 20px auto; text-align: center; }
+.library-prose .reading-figure { display: inline-block; max-width: 100%; vertical-align: middle; cursor: zoom-in; background: white; }
 .reading-figure img { display: block; }
-.library-prose p:has(> .reading-figure:only-child) { margin: 20px 0; text-align: center; }
+.reading-caption { display: block; margin: 6px auto 0; color: var(--lab-muted); font-size: 14px; line-height: 1.6; }
+.reading-credit { display: inline-block; margin-inline-start: .4em; font-size: 13px; }
 @media (max-width: 700px) {
   .library-downloads { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
+  .library-note:has(.reading-thumb) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .reading-thumb { justify-self: start; width: 100%; max-width: 300px; max-height: 150px; }
   .library-header { padding: 32px 0 28px; }
   .library-header .lab-lede { font-size: 16px; }
   .library-breadcrumbs { font-size: 13px; margin-bottom: 16px; }

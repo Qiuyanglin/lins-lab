@@ -11,6 +11,13 @@
   <h1>{{ .Params.short_title | default .Title }}</h1>
   {{ with .Params.description | default .Params.summary }}<p class="lab-lede">{{ . }}</p>{{ end }}
   {{ if eq .Type "lab-reading-note" }}
-    <p class="library-meta">{{ with .Params.reviewer }}<span class="library-byline">{{ if $en }}Reading notes by {{ else }}笔记作者 · {{ end }}{{ . }}</span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
+    <p class="library-meta">{{ with .Params.reviewer }}<span class="library-byline">{{ if $en }}Review notes by {{ else }}读书笔记 · {{ end }}{{ . }}</span>{{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time></p>
+    {{ $original := partial "lab/reading-original-page.html" . }}
+    {{ with $original.Params.reviewed_work }}
+      <div class="reading-reference" id="reviewed-work">
+        <h2 id="{{ if $en }}paper{{ else }}阅读文献{{ end }}">{{ if $en }}Work reviewed{{ else }}所评原文{{ end }}</h2>
+        <p><cite><a href="{{ .url }}">{{ .title }}</a></cite><br>{{ .authors }}{{ if .et_al }}{{ if $en }} et al.{{ else }} 等{{ end }}{{ end }} · {{ .publication }}, {{ .year }}{{ with .locator }}, {{ . }}{{ end }}.</p>
+      </div>
+    {{ end }}
   {{ end }}
 </header>

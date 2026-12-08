@@ -20,12 +20,6 @@ tags:
   - Stimulation Artifact Recovery
 ---
 
-## Paper
-
-**A 2.5–20 kS/s In-Pixel Direct Digitization ECoG Front End With Submillisecond Stimulation Artifact Recovery**
-
----
-
 ## Introduction
 
 This paper presents an eight-channel ECoG recording front end fabricated in **180 nm CMOS**. A second-order continuous-time ΔΣ modulator and a decimation filter are integrated within each pixel, supporting four recording modes from **2.5 to 20 kS/s**.

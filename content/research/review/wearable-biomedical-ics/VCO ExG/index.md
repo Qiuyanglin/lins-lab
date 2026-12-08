@@ -1,5 +1,13 @@
 ---
 type: lab-reading-note
+preview_figure: figures/figure-17-1.webp
+reviewed_work:
+  title: "A 174.7-dB FoM, 2nd-Order VCO-Based ExG-to-Digital Front-End Using a Multi-Phase Gated-Inverted-Ring Oscillator Quantizer"
+  authors: "Corentin Pochet, Jiannan Huang, Patrick Mercier, Drew A. Hall"
+  publication: "IEEE Transactions on Biomedical Circuits and Systems"
+  year: 2021
+  locator: "15(6), 1283–1294"
+  url: "https://doi.org/10.1109/TBCAS.2021.3133531"
 short_title: "VCO 生物电信号前端"
 reviewer: "季心敖"
 title: "论文评述：A 174.7-dB FoM, 2nd-Order VCO-Based ExG-to-Digital Front-End Using a Multi-Phase Gated-Inverted-Ring Oscillator Quantizer"
@@ -18,10 +26,6 @@ tags:
   - VCO-Based ADC
   - GIRO Quantizer
 ---
-
-## 阅读文献
-
-Corentin Pochet, Jiannan Huang, Patrick P. Mercier, Drew A. Hall. “A 174.7-dB FoM, 2nd-Order VCO-Based ExG-to-Digital Front-End Using a Multi-Phase Gated-Inverted-Ring Oscillator Quantizer.” *IEEE Transactions on Biomedical Circuits and Systems*, 15(6), 1283–1294, 2021. [DOI 10.1109/TBCAS.2021.3133531](https://doi.org/10.1109/TBCAS.2021.3133531)
 
 ## 为什么选择这篇论文
 
@@ -57,7 +61,7 @@ Corentin Pochet, Jiannan Huang, Patrick P. Mercier, Drew A. Hall. “A 174.7-dB 
 
 ## 1 Introduction
 
-![运动伪影下的 ExG 采集与直接数字化](figures/figure-02-1.webp)
+![运动伪影下的 ExG 采集与直接数字化](figures/figure-02-1.webp "[Pochet 等，2021，图 1](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 可穿戴 ExG（心电、脑电、肌电）采集需要同时满足低噪声、高输入阻抗、低功耗及超过 90 dB 的动态范围，以应对电极偏置、工频干扰和强运动伪影。传统“PGA+ADC”结构易饱和，常规连续时间 ΔΣ ADC 又面临低电压工艺下的设计与失配问题。为此，论文提出二阶 VCO 型直接数字化前端，利用多相噪声整形量化器实现高线性度和大输入范围，并通过动态功耗调节进一步节能。
 
@@ -65,7 +69,7 @@ Corentin Pochet, Jiannan Huang, Patrick P. Mercier, Drew A. Hall. “A 174.7-dB 
 
 VCO based ADC 需要一个固有非线性的电压频率转换器，开环没有线性补偿的情况下只有小于 50dB 的线性度
 
-![四种既有 VCO 前端架构的对照](figures/figure-03-1.webp)
+![四种既有 VCO 前端架构的对照](figures/figure-03-1.webp "[Pochet 等，2021，图 2](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 - (a) SFDR 仅 80dB
 - (b) SFDR 90dB 但输入信号范围只有 100mVpp
@@ -76,7 +80,7 @@ VCO based ADC 需要一个固有非线性的电压频率转换器，开环没有
 
 ### 3.1 Basic Operation
 
-![二阶单环 ADC 的信号链、脉宽波形与模型](figures/figure-04-1.webp)
+![二阶单环 ADC 的信号链、脉宽波形与模型](figures/figure-04-1.webp "[Pochet 等，2021，图 3](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 - 总体结构：单环二阶 VCO-based ADC。
 - 设计目标：以较低功耗实现高动态范围（DR）和高信噪失真比（SNDR）。
@@ -135,7 +139,7 @@ NTF(z) = 2(1 − z⁻²) / [2 + (FG<sub>DAC</sub>T<sub>s</sub>² − 2)z⁻¹ + 
 
 #### 2. 双路径结构的核心问题
 
-![双路径 TDC 失配对杂散性能的影响](figures/figure-06-1.webp)
+![双路径 TDC 失配对杂散性能的影响](figures/figure-06-1.webp "[Pochet 等，2021，图 4](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 PFD 型 TDC 根据输入极性选择正、负两条路径，属于伪差分结构。其主要缺陷是：
 
@@ -152,16 +156,16 @@ PFD 型 TDC 根据输入极性选择正、负两条路径，属于伪差分结�
 
 **GRO（门控环形振荡器）**
 
-![门控环形振荡器 TDC 与相位检测方法](figures/figure-07-1.webp)
+![门控环形振荡器 TDC 与相位检测方法](figures/figure-07-1.webp "[Straayer 与 Perrott，2009，图 4–6](https://doi.org/10.1109/JSSC.2009.2014709)")
 
 - 功耗较低；
 - 利用开关行为获得更好的噪声性能。
 
 **SRO**
 
-![基于 SRO 的 TDC 结构与环路](figures/figure-08-1.webp)
+![基于 SRO 的 TDC 结构与环路](figures/figure-08-1.webp "[Elshazly 等，2014，图 4、5](https://doi.org/10.1109/JSSC.2014.2305651)")
 
-![SRO 环形振荡器的结构与相位演化](figures/figure-09-1.webp)
+![SRO 环形振荡器的结构与相位演化](figures/figure-09-1.webp "[Elshazly 等，2014，图 6](https://doi.org/10.1109/JSSC.2014.2305651)")
 
 - 能减小时序偏斜；
 - 线性度更好。
@@ -174,7 +178,7 @@ PFD 型 TDC 根据输入极性选择正、负两条路径，属于伪差分结�
 
 #### 4. GIRO 的核心设计
 
-![反向环形振荡器的符号检测及时序、失配分布](figures/figure-10-1.webp)
+![反向环形振荡器的符号检测及时序、失配分布](figures/figure-10-1.webp "[Pochet 等，2021，图 5](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 GIRO 将以下两部分结合：
 
@@ -268,7 +272,7 @@ K<sub>int</sub> = G<sub>m</sub> K<sub>CCO</sub> ∝ (G<sub>m</sub> / I<sub>B</su
 
 本文将多个 GIRO 型噪声整形 TDC 并联：
 
-![多相量化通道的数字合并与折叠音调抵消](figures/figure-13-1.webp)
+![多相量化通道的数字合并与折叠音调抵消](figures/figure-13-1.webp "[Pochet 等，2021，图 6](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 1. 从环形振荡器抽取多个相位；
 2. 每个相位分别检测 SIGN 位；
@@ -310,7 +314,7 @@ K<sub>int</sub> = G<sub>m</sub> K<sub>CCO</sub> ∝ (G<sub>m</sub> / I<sub>B</su
 
 ### 4.1 System Architecture
 
-![输入阻抗提升与多相 GIRO 量化器的整体电路](figures/figure-14-1.webp)
+![输入阻抗提升与多相 GIRO 量化器的整体电路](figures/figure-14-1.webp "[Pochet 等，2021，图 8](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 - ADC 采样率为 200 kHz，OSR 为 100，信号带宽为 1 kHz。
 - 采用 7-bit DAC，目标 SQNR 超过 110 dB；系统可容忍约 2% 数字逻辑与 DEM 延迟。
@@ -321,7 +325,7 @@ K<sub>int</sub> = G<sub>m</sub> K<sub>CCO</sub> ∝ (G<sub>m</sub> / I<sub>B</su
 
 ### 4.2 Gm-CCO Integrator
 
-![斩波跨导积分器和共模开关注入](figures/figure-15-1.webp)
+![斩波跨导积分器和共模开关注入](figures/figure-15-1.webp "[Pochet 等，2021，图 9](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 - 第一级积分器由斩波 G<sub>m</sub> 单元和两个 30 级环形振荡器组成。
 - 斩波用于抑制 1/f 噪声，使系统主要受热噪声限制。
@@ -334,7 +338,7 @@ K<sub>int</sub> = G<sub>m</sub> K<sub>CCO</sub> ∝ (G<sub>m</sub> / I<sub>B</su
 
 ### 4.3 GIRO Quantizer
 
-![GIRO 的符号检测、延迟链与共心版图](figures/figure-16-1.webp)
+![GIRO 的符号检测、延迟链与共心版图](figures/figure-16-1.webp "[Pochet 等，2021，图 10](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
 - 每个 TDC 通道由 PFD、符号检测器和 GIRO 组成。
 - PFD 的 UP/DOWN 信号送入 XOR 和 DFF，用于提取脉冲宽度与极性。
@@ -360,8 +364,8 @@ K<sub>int</sub> = G<sub>m</sub> K<sub>CCO</sub> ∝ (G<sub>m</sub> / I<sub>B</su
 
 ## 5. MEASUREMENT RESULTS
 
-![芯片显微照片与主要模块布局](figures/figure-17-1.webp)
+![芯片显微照片与主要模块布局](figures/figure-17-1.webp "[Pochet 等，2021，图 11](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
-![实测 ADC 输出频谱](figures/figure-17-2.webp)
+![实测 ADC 输出频谱](figures/figure-17-2.webp "[Pochet 等，2021，图 12](https://doi.org/10.1109/TBCAS.2021.3133531)")
 
-![五颗芯片的平均 SFDR 为 107.9 dB，带内实测 SNDR 的变化小于 0.7 dB](figures/figure-18-1.webp)
+![五颗芯片的平均 SFDR 为 107.9 dB，带内实测 SNDR 的变化小于 0.7 dB](figures/figure-18-1.webp "[Pochet 等，2021，图 13、14](https://doi.org/10.1109/TBCAS.2021.3133531)")

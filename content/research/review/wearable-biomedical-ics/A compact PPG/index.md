@@ -1,5 +1,13 @@
 ---
 type: lab-reading-note
+preview_figure: figures/figure-09-1.webp
+reviewed_work:
+  title: "A Compact Photocurrent Recording IC With High-Linearity Dual PWM Buffered R-DACs"
+  authors: "Jee-Ho Park, Ji-Hyoung Cha, Yongjae Park, Seong-Jin Kim"
+  publication: "IEEE Journal of Solid-State Circuits"
+  year: 2026
+  locator: "61(1), 378–390"
+  url: "https://doi.org/10.1109/JSSC.2025.3558937"
 short_title: "紧凑型 PPG 光电读出"
 reviewer: "季心敖"
 title: "论文评述：A Compact Photocurrent Recording IC With High-Linearity Dual PWM Buffered R-DACs"
@@ -19,10 +27,6 @@ tags:
   - PWM DAC
 ---
 
-## 阅读文献
-
-Jee-Ho Park, Ji-Hyoung Cha, Yongjae Park, Seong-Jin Kim. “A Compact Photocurrent Recording IC With High-Linearity Dual PWM Buffered R-DACs.” *IEEE Journal of Solid-State Circuits*, 61(1), 378–390, 2026. [DOI 10.1109/JSSC.2025.3558937](https://doi.org/10.1109/JSSC.2025.3558937)
-
 ## 为什么选择这篇文章
 
 1. 本文面向 PPG 等光电流读出应用，同时考虑了宽动态范围、低功耗和小面积。这三项指标通常相互制约，因此该结构具有较强的系统参考价值。
@@ -37,7 +41,7 @@ VCO-based ADC 可以将模拟放大器替换为时间域量化器，并利用 VC
 
 ## 1. 系统架构
 
-![光电流读出系统与粗细两级数字反馈通路](figures/figure-02-1.webp)
+![光电流读出系统与粗细两级数字反馈通路](figures/figure-02-1.webp "[Park 等，2026，图 2](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 该架构主要由无源积分器、计数器型 VCOQ、数字计算逻辑、二阶 IIR 滤波器以及粗细两级反馈 R-DAC 组成。
 
@@ -53,7 +57,7 @@ V<sub>INT</sub>(s) = I<sub>ERR</sub>(s) / (sC<sub>TOT</sub>) = [I<sub>IN</sub>(s
 
 VCOQ 本身对量化噪声进行一阶整形，后级数字微分器恢复被两级积分器改变的信号频率响应，并使整体获得二阶量化噪声整形。
 
-![粗细反馈 DAC 的等效模型与信号及噪声传递函数](figures/figure-03-1.webp)
+![粗细反馈 DAC 的等效模型与信号及噪声传递函数](figures/figure-03-1.webp "[Park 等，2026，图 3](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 反馈 DAC 的高 8 bit 用于粗调，覆盖约 1–256 µA；低 9 bit 由双 PWM fine DAC 实现，处理 1 µA 以下的电流。
 
@@ -79,7 +83,7 @@ Q<sub>F</sub>(D) = (I<sub>C</sub>/2) DT<sub>PWM</sub> + (I<sub>C</sub>/2) DT<sub
 - 三角 PWM 能够抑制谐波，但需要更高的工作时钟和 up-down counter，功耗、面积及抖动敏感度较高。
 - 双 PWM 将上升斜坡和下降斜坡对应的脉冲分别放在采样周期两侧，可以完全消除偶次谐波；剩余奇次谐波随 OSR 增加而减小。
 
-![上升斜坡、下降斜坡、三角与双 PWM 的电路及时序](figures/figure-04-1.webp)
+![上升斜坡、下降斜坡、三角与双 PWM 的电路及时序](figures/figure-04-1.webp "[Park 等，2026，图 5](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 ## 2. 电路实现
 
@@ -87,19 +91,19 @@ Q<sub>F</sub>(D) = (I<sub>C</sub>/2) DT<sub>PWM</sub> + (I<sub>C</sub>/2) DT<sub
 
 伪差分结构将积分节点电压与参考电压比较，利用级联尾电流源抑制电源和共模噪声。
 
-![无源积分器、VCO 量化器和数字反馈控制电路](figures/figure-05-1.webp)
+![无源积分器、VCO 量化器和数字反馈控制电路](figures/figure-05-1.webp "[Park 等，2026，图 7](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 数字相位解码器由双边沿检测器、纹波计数器和数字微分器组成。双边沿检测同时统计 VCO 的上升沿和下降沿，提高等效转换增益；纹波计数器记录采样周期内的振荡跳变次数；数字微分器计算相邻采样周期内积累的相位，得到最终量化结果。
 
 VCO 输出摆幅较小，直接连接电平转换器时可能因 kickback 导致振荡停止。论文使用带二极管连接 PMOS 的交叉耦合电平转换器限制反冲，并加入由版图寄生电容实现的电荷中和电容，保证低摆幅 VCO 信号能够可靠进入数字计数逻辑。
 
-![含电荷中和电容的交叉耦合电平转换器](figures/figure-06-1.webp)
+![含电荷中和电容的交叉耦合电平转换器](figures/figure-06-1.webp "[Park 等，2026，图 8](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 ### 2.2 Counter-Based Dual PWM Logic
 
 传统双 PWM 需要两个高速比较器分别比较输入码与上升下降斜坡，动态功耗较高。本文将输入数字码在每个采样周期直接加载到计数器，然后向零倒计数；计数器归零后冻结，直到下一个采样周期到来，从而生成等效 rising-ramp PWM。另一组计数器加载输入码的 1's complement，并利用冻结区间生成 falling-ramp PWM，因此不再需要高速数字比较器。
 
-![基于计数器的双 PWM 控制逻辑与时序](figures/figure-07-1.webp)
+![基于计数器的双 PWM 控制逻辑与时序](figures/figure-07-1.webp "[Park 等，2026，图 9](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 ### 2.4 Saturation Detection Logic With Feedforward Path
 
@@ -113,11 +117,11 @@ VCO 输出摆幅较小，直接连接电平转换器时可能因 kickback 导致
 
 在未开启粗 DAC 动态范围扩展时，电流分辨率为 15.6 pA，最大交流输入约为 1 µA，实现 95.92 dB DR 和 87.66 dB 峰值 SNDR。与单 PWM 相比，双 PWM 的偶次谐波明显降低，验证了频域分析结果。
 
-![单、双 PWM 的交流输入频谱与信噪失真比，以及直流输入下的噪声和扩展动态范围](figures/figure-08-1.webp)
+![单、双 PWM 的交流输入频谱与信噪失真比，以及直流输入下的噪声和扩展动态范围](figures/figure-08-1.webp "[Park 等，2026，图 13](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 PPG 实验使用 ADPD221x 光电二极管，并在约 108 µA 的直流基线下观察到清晰的收缩峰和舒张峰，说明该系统能够在较大背景光电流下提取小幅生理信号。
 
-![包含直流背景和脉动分量的 PPG 实测波形](figures/figure-09-1.webp)
+![包含直流背景和脉动分量的 PPG 实测波形](figures/figure-09-1.webp "[Park 等，2026，图 16](https://doi.org/10.1109/JSSC.2025.3558937)")
 
 ## 4. 论文的主要贡献
 
