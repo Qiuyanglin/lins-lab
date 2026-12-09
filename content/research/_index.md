@@ -10,9 +10,9 @@ directory:
   title: "研究资料"
   items:
     - title: "芯片与系统展示"
-      text: "按研究方向查看芯片显微图、系统实物照片与相关论文。"
+      text: "芯片原型、系统照片与相关设计介绍。"
       path: /research/chip/
-      label: "Chip Gallery"
+      label: "浏览展示"
     - title: "学习资源"
       text: "模拟电路、数据转换器、EDA 工具、PCB 设计与科研训练资料。"
       path: /research/resources/

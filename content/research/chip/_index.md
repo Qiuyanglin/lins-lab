@@ -1,13 +1,14 @@
 ---
 title: "芯片与系统展示"
 type: lab-chip-gallery
-summary: "图集展示了林秋阳与合作者研发的芯片与系统。"
+summary: "林秋阳参与开发的芯片原型与系统实现，涵盖生物信号采集、分子传感及模拟与数据转换电路。"
+intro:
+  kicker: "芯片原型与系统实现"
+  text: "展示林秋阳参与开发的部分芯片与系统，涵盖生物信号采集、分子传感及模拟与数据转换电路。"
 labels:
   research: "研究方向"
   publications: "全部论文"
   original: "Chip Gallery"
-  overview: "查看高清总览"
-  overview_alt: "芯片显微图与系统实物照片总览"
   image: "查看大图"
   paper: "相关论文"
   navigation: "按主题浏览"

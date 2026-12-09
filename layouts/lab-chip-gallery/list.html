@@ -6,20 +6,14 @@
 <main class="lab-page lab-chip-gallery" id="lab-main">
   <div class="lab-shell">
     <header class="lab-research-intro chip-gallery-intro">
-      <div>
-        <h1>{{ .Title }}</h1>
-        <p class="lab-lede">{{ .Params.summary }}</p>
-        <div class="lab-actions">
-          <a class="lab-link" href="{{ "research/" | relLangURL }}">{{ $labels.research }} <span aria-hidden="true">→</span></a>
-          <a class="lab-link" href="{{ "publication/" | relLangURL }}">{{ $labels.publications }} <span aria-hidden="true">→</span></a>
-        </div>
+      <p class="lab-kicker">{{ .Params.intro.kicker }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="lab-lede">{{ .Params.intro.text }}</p>
+      <div class="lab-actions">
+        <a class="lab-link" href="{{ "research/" | relLangURL }}">{{ $labels.research }} <span aria-hidden="true">→</span></a>
+        <a class="lab-link" href="{{ "publication/" | relLangURL }}">{{ $labels.publications }} <span aria-hidden="true">→</span></a>
+        <a class="lab-link" href="{{ $source.RelPermalink }}">{{ $labels.original }} <span aria-hidden="true">↗</span></a>
       </div>
-      {{ $preview := $source.Resize "640x webp q88" }}
-      {{ $large := $source.Resize "1120x webp q88" }}
-      <a class="chip-gallery-overview" href="{{ $source.RelPermalink }}">
-        <img src="{{ $preview.RelPermalink }}" srcset="{{ $preview.RelPermalink }} 640w, {{ $large.RelPermalink }} 1120w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1184px) 44vw, 500px" width="{{ $preview.Width }}" height="{{ $preview.Height }}" alt="{{ $labels.overview_alt }}" decoding="async">
-        <span class="chip-gallery-caption"><strong>{{ $labels.original }}</strong><span>{{ $labels.overview }} <span aria-hidden="true">↗</span></span></span>
-      </a>
     </header>
     <nav class="chip-gallery-nav" aria-label="{{ $labels.navigation }}">
       {{ range site.Data.chip_gallery.groups }}

@@ -10,9 +10,9 @@ directory:
   title: "Explore Our Work"
   items:
     - title: "Chips and Systems"
-      text: "Explore die micrographs and system photographs alongside the papers that describe each design."
+      text: "Chip prototypes, system photographs, and design highlights."
       path: /research/chip/
-      label: "Chip Gallery"
+      label: "View gallery"
     - title: "Learning Resources"
       text: "Materials on analog circuits, data converters, EDA tools, PCB design, and research training."
       path: /research/resources/
