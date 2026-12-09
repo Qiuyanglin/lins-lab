@@ -3,15 +3,12 @@
 {{ $labels := .Params.labels }}
 {{ $source := .Resources.GetMatch "chip.png" }}
 {{ $page := . }}
-{{ $designs := 0 }}
-{{ range site.Data.chip_gallery.groups }}{{ $designs = add $designs (len .items) }}{{ end }}
 <main class="lab-page lab-chip-gallery" id="lab-main">
   <div class="lab-shell">
     <header class="lab-research-intro chip-gallery-intro">
       <div>
         <h1>{{ .Title }}</h1>
-        <p class="lab-lede">{{ printf .Params.intro.text $designs }}</p>
-        <p class="chip-gallery-additions">{{ .Params.intro.additions | markdownify }}</p>
+        <p class="lab-lede">{{ .Params.summary }}</p>
         <div class="lab-actions">
           <a class="lab-link" href="{{ "research/" | relLangURL }}">{{ $labels.research }} <span aria-hidden="true">→</span></a>
           <a class="lab-link" href="{{ "publication/" | relLangURL }}">{{ $labels.publications }} <span aria-hidden="true">→</span></a>

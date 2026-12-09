@@ -1,6 +1,4 @@
 .chip-gallery-intro { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); max-width: none; }
-.chip-gallery-intro .chip-gallery-additions { margin: 14px 0 0; font-size: 15px; }
-.chip-gallery-additions a { text-decoration: underline; text-underline-offset: 3px; }
 .chip-gallery-overview { display: block; min-width: 0; }
 .chip-gallery-overview img { display: block; width: 100%; height: auto; border: 1px solid var(--lab-rule); border-radius: 4px; background: #fff; }
 .chip-gallery-caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-top: 8px; }
