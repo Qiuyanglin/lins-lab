@@ -20,7 +20,8 @@
     {{ with $original.Params.reviewed_work }}
       <div class="reading-reference" id="reviewed-work">
         <h2 id="{{ if $en }}paper{{ else }}阅读文献{{ end }}">{{ if $en }}Work reviewed{{ else }}所评原文{{ end }}</h2>
-        <p><cite><a href="{{ .url }}">{{ .title }}</a></cite><br>{{ .authors }}{{ if .et_al }}{{ if $en }} et al.{{ else }} 等{{ end }}{{ end }} · {{ if and $en .publication_en }}{{ .publication_en }}{{ else }}{{ .publication }}{{ end }}, {{ .year }}{{ with .locator }}, {{ . }}{{ end }}.{{ if and $en (hasPrefix .url "https://doi.org/") }} DOI: {{ strings.TrimPrefix "https://doi.org/" .url }}{{ end }}</p>
+        <p><cite><a href="{{ .url }}">{{ .title }}</a></cite><br>{{ .authors }}{{ if .et_al }}{{ if $en }} et al.{{ else }} 等{{ end }}{{ end }} · {{ if and $en .publication_en }}{{ .publication_en }}{{ else }}{{ .publication }}{{ end }}, {{ .year }}{{ with .locator }}, {{ . }}{{ end }}.
+          {{- if hasPrefix .url "https://doi.org/" }} DOI: <a href="{{ .url }}">{{ strings.TrimPrefix "https://doi.org/" .url }}</a>{{ end }}</p>
       </div>
     {{ end }}
   {{ end }}
