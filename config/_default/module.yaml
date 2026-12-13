@@ -4,6 +4,13 @@
 ## Docs: https://gohugo.io/hugo-modules/
 ############################
 
+# Keep the legacy PDF URL working on GitHub Pages from the same source file.
+mounts:
+  - source: static
+    target: static
+  - source: content/research/resources/cadence-tutorial/CMP_PSS_Noise.pdf
+    target: static/CMP_PSS_Noise.pdf
+
 imports:
   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-decap-cms
   - path: github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify
