@@ -1,0 +1,15 @@
+{{ partial "site_verification" . }}
+{{ partial "analytics/main" . }}
+
+{{- $tags := partial "seo_tags" . -}}
+{{/* Match the theme's paginated lists. Individual author profiles use our unpaginated layout. */}}
+{{- if or (eq .Kind "taxonomy") (and (eq .Kind "term") (ne .Section "authors")) -}}
+  {{- $pager := .Paginate .Pages -}}
+  {{- if $pager.HasPrev -}}
+    {{/* The theme emits hreflang, canonical and og:url for page one on every page.
+         Pagination can differ by language, so only pair translations on page one. */}}
+    {{- $tags = replaceRE `<link rel="alternate" hreflang="[^"]*"[^>]*>` "" $tags -}}
+    {{- $tags = replace $tags (printf `"%s"` .Permalink) (printf `"%s"` ($pager.URL | absURL)) -}}
+  {{- end -}}
+{{- end -}}
+{{ $tags | safeHTML }}

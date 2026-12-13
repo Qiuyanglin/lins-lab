@@ -53,12 +53,40 @@ function checkLink(file, value, label) {
   }
 }
 
+// The language sitemaps should advertise only the URLs that can be indexed.
+const origin = 'https://www.linqiuyang.com';
+const sitemapPages = new Map();
+for (const sitemap of ['zh/sitemap.xml', 'en/sitemap.xml']) {
+  const xml = readFileSync(path.join(root, sitemap), 'utf8');
+  const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)];
+  if (!locations.length) report(sitemap, 'empty sitemap');
+  for (const [, value] of locations) {
+    const url = new URL(decodeEntities(value));
+    const file = decodeURIComponent(url.pathname.slice(1)) + 'index.html';
+    if (url.origin !== origin || url.search || url.hash || !published.has(file)) {
+      report(sitemap, 'invalid page URL ' + value);
+    }
+    sitemapPages.set(file, url.href);
+  }
+}
+
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 for (const full of htmlFiles) {
   const file = relative(full);
   const html = readFileSync(full, 'utf8')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|textarea|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+  // Hugo also emits page/1 aliases. These intentionally point to the unnumbered URL.
+  const paginated = /\/page\/(?!1\/)\d+\/index\.html$/.test(file);
+  if (sitemapPages.has(file) || paginated) {
+    const expected = sitemapPages.get(file) || new URL(file.replace(/index\.html$/, ''), origin).href;
+    const canonicals = (html.match(/<link\b[^>]*>/gi) || []).filter(tag => attribute(tag, 'rel') === 'canonical');
+    if (canonicals.length !== 1 || attribute(canonicals[0], 'href') !== expected) {
+      report(file, 'expected a single canonical pointing to ' + expected);
+    }
+    const robots = (html.match(/<meta\b[^>]*>/gi) || []).filter(tag => attribute(tag, 'name') === 'robots');
+    if (robots.some(tag => /\bnoindex\b/i.test(attribute(tag, 'content')))) report(file, 'indexable page marked noindex');
+  }
   for (const [tag, name] of html.matchAll(/<(a|link|img|source)\b[^>]*>/gi)) {
     if (/^(a|link)$/i.test(name)) checkLink(file, attribute(tag, 'href'), 'href');
     if (/^(img|source)$/i.test(name)) {
@@ -95,6 +123,7 @@ for (const prefix of ['', 'en/']) {
   const home = `${prefix}index.html`;
   try {
     const html = readFileSync(path.join(root, home), 'utf8');
+    if (html.includes('search_term_string')) report(home, 'placeholder search URL in homepage metadata');
     for (const marker of [/\bMe\b/, /GetResearchDev/i, /A highly-customizable Hugo research group theme/i]) {
       if (marker.test(html)) report(home, `template text remains: ${marker.source}`);
     }
@@ -103,9 +132,16 @@ for (const prefix of ['', 'en/']) {
   }
 }
 
+const legacyPdf = 'CMP_PSS_Noise.pdf';
+const tutorial = 'research/resources/cadence-tutorial/' + legacyPdf;
+if (!published.has(legacyPdf) || !published.has(tutorial) ||
+    !readFileSync(path.join(root, legacyPdf)).equals(readFileSync(path.join(root, tutorial)))) {
+  report(legacyPdf, 'legacy PDF URL must serve the original tutorial');
+}
+
 if (errors.size) {
   console.error(`Site check failed (${errors.size} issues):\n${[...errors].map(error => `- ${error}`).join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log(`Site check passed: ${htmlFiles.length} HTML files, local links, and both language search indexes.`);
+  console.log(`Site check passed: ${htmlFiles.length} HTML files, ${sitemapPages.size} sitemap URLs, pagination, local links, and both language search indexes.`);
 }
